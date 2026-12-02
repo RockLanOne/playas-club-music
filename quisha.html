@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Quisha, the Hookah Queen who turns life into anthems. Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project Metamorphosis. Book Quisha." />
+<link rel="icon" href="data:," />
+<title>Quisha | The Hookah Queen | Playas Club Music Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#080507; --bg2:#100a0c; --panel:#150d10; --panel2:#1b1114;
+    --ink:#f5f0ea; --muted:#c9bcb4; --faint:#9a8b84;
+    --red:#d21f3c; --red-deep:#7a1224; --burgundy:#4a0e1a;
+    --gold:#c9a24b; --gold-soft:#e3c98a;
+    --line:rgba(245,240,234,.14); --line-gold:rgba(201,162,75,.45);
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .section{padding:84px 0}
+  .section-head{margin-bottom:38px}
+  .section-head h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+  .section-head p.lede{color:var(--muted);max-width:44rem;margin:14px 0 0;font-size:1.05rem}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(8,5,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--red)}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 11px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--gold-soft)}
+  .hero{position:relative;overflow:hidden;background:#000}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;max-width:var(--max);margin:0 auto;min-height:calc(100svh - 57px)}
+  .hero-copy{padding:64px 20px 56px 20px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .over{font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,5.6rem);line-height:.95}
+  .hero h1 .thin{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
+  .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
+  .hero-photo{position:relative;min-height:420px;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b51630}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-gold)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;max-width:56rem}
+  .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
+  .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
+  .acard{background:var(--panel);border:1px solid var(--line)}
+  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard .txt{padding:22px 22px 24px}
+  .acard h3{font-size:2.1rem;margin-bottom:4px}
+  .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+  .acard p{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+  .listen-link{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+  .listen-link:hover{color:#fff}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .about-grid figure{margin:0}
+  .about-grid figure img{width:100%}
+  .about-grid figcaption{color:var(--faint);font-size:.85rem;margin-top:10px}
+  .about-copy p{color:var(--muted);margin:0 0 16px;font-size:1.03rem}
+  .about-copy p b,.about-copy p strong{color:var(--ink)}
+  .about-copy h3{font-size:2rem;color:var(--gold-soft);margin:28px 0 10px}
+  .about-copy .pull{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--ink);margin:24px 0;padding-left:22px;border-left:3px solid var(--gold)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .pillar{background:var(--panel);border:1px solid var(--line);padding:30px 26px 26px}
+  .pillar h3{font-size:2.4rem}
+  .pillar .num{font-family:"Bebas Neue",sans-serif;color:var(--red);font-size:1rem;letter-spacing:.3em}
+  .pillar p{color:var(--muted);margin:10px 0 0}
+  .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
+  .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
+  .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card h3{font-size:2.6rem;margin-bottom:8px}
+  .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+  .store-card p{color:var(--muted);margin:0 0 14px}
+  .soon-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:5px 10px;margin-bottom:14px}
+  footer.site{border-top:1px solid var(--line);padding:44px 0 54px;background:#050304}
+  .foot-grid{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+  .foot-lines{color:var(--muted);font-size:.95rem}
+  .foot-lines p{margin:0 0 4px}
+  .foot-lines .fname{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em}
+  .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .socials a{display:inline-block;padding:9px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .socials a:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .bk-form{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .bk-field{margin-bottom:18px}
+  .bk-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-field label .req{color:var(--red)}
+  .bk-field input,.bk-field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:1rem}
+  .bk-field textarea{min-height:120px;resize:vertical}
+  .bk-field input:focus,.bk-field textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+  .bk-pills{display:flex;flex-wrap:wrap;gap:10px}
+  .bk-pill{position:relative;display:inline-block}
+  .bk-pill input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .bk-pill span{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:600;cursor:pointer}
+  .bk-pill input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+  .bk-pill input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+  .bk-flabel{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-flabel .req{color:var(--red)}
+  #bk-error{display:none;background:#3a0d14;color:#ffb3ba;border:1px solid var(--red-deep);border-radius:10px;padding:13px 16px;margin-bottom:18px}
+  #bk-thanks{display:none}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-photo{min-height:0;height:52svh;order:-1}
+    .hero-copy{padding:38px 20px 44px}
+    .artist-grid,.pillars,.store-grid,.photogrid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .section{padding:60px 0}
+    .nav{flex-wrap:wrap;gap:6px 12px;padding:10px 16px}
+    nav.links{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    nav.links a{justify-content:center;padding:8px 4px;font-size:.72rem;min-height:38px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="canonical" href="https://rocklanone.github.io/playas-club-music/quisha.html" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Playas Club Music Group" />
+<meta property="og:title" content="Quisha | The Hookah Queen | Playas Club Music Group" />
+<meta property="og:description" content="Quisha, the Hookah Queen who turns life into anthems. Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project Metamorphosis. Book Quisha." />
+<meta property="og:url" content="https://rocklanone.github.io/playas-club-music/quisha.html" />
+<meta property="og:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-quisha-portrait.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quisha | The Hookah Queen | Playas Club Music Group" />
+<meta name="twitter:description" content="Quisha, the Hookah Queen who turns life into anthems. Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project Metamorphosis. Book Quisha." />
+<meta name="twitter:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-quisha-portrait.jpg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Playas Club Music Group", "url": "https://rocklanone.github.io/playas-club-music/", "image": "https://rocklanone.github.io/playas-club-music/img/playas-club-og-image.jpg", "genre": ["Hip-Hop", "R&B"], "sameAs": ["https://www.rocklanone.com", "https://www.instagram.com/pimpsweettooth"]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">PLAYAS <span>CLUB</span></a>
+    <nav class="links" aria-label="Site sections">
+      <a href="index.html">Home</a>
+      <a href="clay-james.html">Clay James</a>
+      <a href="a-pimp-named-sweet-tooth.html">Sweet Tooth</a>
+      <a href="quisha.html">Quisha</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="over">Playas Club Music Group &middot; The Hookah Queen</p>
+        <h1>QUISHA</h1>
+        <p class="tag-line">The Hookah Queen Who Turns Life Into Anthems</p>
+        <p class="soon">Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project, Metamorphosis, is on the way.</p>
+        <div class="btnrow">
+          <a class="btn btn-red" href="#booking">Book Quisha</a>
+          <a class="btn btn-ghost" href="https://open.spotify.com/search/Quisha" target="_blank" rel="noopener">Search On Spotify</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/playas-club-quisha-full.jpg" alt="Quisha in profile in a white lace outfit with a gold headdress and a flowing veil" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">RockLan One Editorial</p>
+        <h2>From Jacksonville Roots <span style="color:var(--red)">To Atlanta Soul</span></h2>
+      </div>
+      <div class="about-grid">
+        <figure>
+          <img src="img/playas-club-quisha-portrait.jpg" alt="Quisha, close up portrait in a white lace outfit with a gold beaded headdress" />
+          <figcaption>Quisha. Photography by Azu Studios.</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p>There are artists who walk into a room quietly, blending into the noise of the world, and then there are artists who arrive like a spark and shift the energy before they even say a word. Quisha is the latter. Known on the scene as the Hookah Queen and the Showstopper, she is the type of artist who understands the power of presence. She is part entertainer, part motivator, and part cultural anomaly, refusing to fit neatly into any one lane.</p>
+          <p>Quisha&rsquo;s life began in Jacksonville, Florida, but she does not hesitate to say that Atlanta raised her. Her childhood shifted dramatically when her mother remarried and relocated the family to Atlanta, planting them in the Adamsville community near Fairburn Road. What followed were years of constant moving, College Park, Smyrna, the South Side, and in each neighborhood she picked up pieces of experience that became part of her character. &ldquo;We never stayed put for long,&rdquo; she remembers. &ldquo;But every side of Atlanta gave me a piece of who I am.&rdquo; If she had to choose one place that truly represents her, there is no hesitation: College Park.</p>
+          <blockquote class="pull">College Park raised me the most. That&rsquo;s where I really came into myself.</blockquote>
+          <h3>Raised By Music</h3>
+          <p>Music has been a thread woven into Quisha&rsquo;s life since before she could talk. Her earliest memories are tied to the sounds of vinyl records spinning in her grandmother&rsquo;s and mother&rsquo;s living room. She grew up surrounded by the timeless voices of Michael Jackson, Teddy Pendergrass, and Anita Baker. At the same time, her uncles pushed a completely different palette of sounds through the speakers, Sting, Seal, and other artists with global appeal. By the age of three, she was already singing, and by four, she was experimenting with her own melodies. &ldquo;Nobody sounds like me,&rdquo; she says with conviction. &ldquo;And that&rsquo;s because my sound comes from so many places at once.&rdquo;</p>
+          <h3>Performance As An Experience</h3>
+          <p>For Quisha, music does not end with what happens in the studio. The stage is where her artistry comes alive, and she approaches every performance like it is a sacred moment. &ldquo;When people come to see me, I do not want them to just watch me,&rdquo; she explains. &ldquo;I want them to feel me. It should be like a pep rally, a celebration where everyone&rsquo;s energy rises together.&rdquo; To describe her place among other performers, she uses a striking metaphor: &ldquo;I am like a pink zebra among horses.&rdquo;</p>
+          <h3>The Music: Lessons In Sound And Survival</h3>
+          <p>Her 2025 single <strong>Arnold Palmer</strong> takes the old cliche, when life gives you lemons, make lemonade, and pushes it further with a Southern twist. &ldquo;Why stop at lemonade when you can squeeze harder and make something even better,&rdquo; she asks. Another track, <strong>Heroic</strong>, was written in the wake of the pandemic and serves as both an anthem and a mirror, directed toward women but also toward herself. Then there is <strong>Mosh Pit</strong>, a song inspired by a tense exchange with a woman at a Kroger self-checkout that escalated quickly, a high-energy track about standing your ground and refusing to let anyone diminish your power.</p>
+          <h3>Metamorphosis: Becoming The Butterfly</h3>
+          <p>Quisha&rsquo;s upcoming project, <strong>Metamorphosis</strong>, is the clearest reflection of her journey yet and the one she describes as her most vulnerable body of work to date. Inspired by the natural transformation of a caterpillar into a butterfly, the project is an honest and unfiltered look at growth, struggle, and triumph. Much of the project was written during a ninety-day fast Quisha undertook, a season where she stripped away distractions, leaned into spirituality, and confronted herself honestly. &ldquo;I went into that fast as one person and came out as another,&rdquo; she says.</p>
+          <h3>Atlanta In Her DNA</h3>
+          <p>Her earliest memories of Atlanta music came through the radio. She remembers listening to Ludacris back when he was Chris Lova Lova on Hot 97.5, falling in love with OutKast when her elementary school dance team introduced her to their music, and late nights with her best friend, playing Erykah Badu&rsquo;s records on repeat. &ldquo;Between OutKast and Badu, I was raised by Atlanta&rsquo;s sound,&rdquo; she says.</p>
+          <h3>Her Why: Music As A Calling</h3>
+          <p>For Quisha, music is not a career she stumbled into or a hustle she picked up. It is a calling. &ldquo;I did not choose this, God gave me this gift,&rdquo; she says firmly. Her why is simple but profound, to impact people. &ldquo;The end point of every song I write is the same, keep going. Do not stop. Push through whatever you are facing.&rdquo; She calls her supporters the <strong>Dream Catchers</strong>, a name that reflects her belief in no longer chasing dreams but actively catching and protecting them. With over 20,000 fans already connected to her online, she is laying the foundation for real-world connections, meetups, pop-ups, and events. &ldquo;We are building something that lasts beyond the music.&rdquo;</p>
+          <blockquote class="pull">My journey is about transformation. I want my listeners to walk away stronger than they came.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The Photos</p>
+        <h2>Quisha, <span style="color:var(--red)">In Full</span></h2>
+      </div>
+      <div class="photogrid">
+        <img src="img/playas-club-quisha-full.jpg" alt="Quisha in profile in a white lace outfit with a gold headdress and flowing veil" />
+        <img src="img/playas-club-quisha-front.jpg" alt="Quisha facing the camera in a white lace outfit with a gold headdress" />
+        <img src="img/playas-club-quisha-portrait.jpg" alt="Quisha, close up portrait in a white lace outfit with a gold beaded headdress" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="magazine">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">RockLan One Magazine</p>
+        <h2>The Full <span style="color:var(--red)">Editorial</span></h2>
+        <p class="lede">Quisha: The Hookah Queen Who Turns Life Into Anthems. Photography by Azu Studios.</p>
+      </div>
+      <div class="magpages">
+        <img src="img/playas-club-quisha-magazine-page-1.jpg" alt="Quisha magazine editorial, page 1: The Hookah Queen Who Turns Life Into Anthems, From Jacksonville Roots to Atlanta Soul, Raised by Music, Performance as an Experience" loading="lazy">
+        <img src="img/playas-club-quisha-magazine-page-2.jpg" alt="Quisha magazine editorial, page 2: The Music, Lessons in Sound and Survival, and Metamorphosis, Becoming the Butterfly" loading="lazy">
+        <img src="img/playas-club-quisha-magazine-page-3.jpg" alt="Quisha magazine editorial, page 3: Atlanta in Her DNA, Her Why, Music as a Calling, The Rise of the Dream Catchers, and The Road Ahead" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="background:linear-gradient(180deg,var(--bg),var(--burgundy) 220%)">
+    <div class="wrap">
+      <p class="kicker">Booking &amp; Management</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book Quisha</h2>
+      <p style="color:var(--muted);max-width:42rem">For bookings, features, press, and business inquiries, contact RockLan One. Management and marketing: RockLan One.</p>
+      <div class="bk-form">
+        <div id="bk-error">Something went wrong sending your inquiry. Please check your connection and try again.</div>
+        <form id="booking-form" novalidate>
+          <div class="bk-field"><label for="bk-name">Your Name <span class="req">*</span></label><input type="text" id="bk-name" name="Name" required></div>
+          <div class="bk-field"><label for="bk-email">Email Address <span class="req">*</span></label><input type="email" id="bk-email" name="Email Address" required></div>
+          <div class="bk-field"><label for="bk-phone">Phone Number <span class="req">*</span></label><input type="tel" id="bk-phone" name="Phone Number" required></div>
+          <div class="bk-field"><span class="bk-flabel">Booking Type <span class="req">*</span></span>
+            <div class="bk-pills">
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Performance" required><span>Performance</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Feature"><span>Feature</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Interview"><span>Interview</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Appearance"><span>Appearance</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <div class="bk-field"><label for="bk-date">Event Date <span class="req">*</span></label><input type="date" id="bk-date" name="Event Date" required></div>
+          <div class="bk-field"><label for="bk-loc">Event Location (City, State) <span class="req">*</span></label><input type="text" id="bk-loc" name="Event Location" required></div>
+          <div class="bk-field"><label for="bk-venue">Venue <span class="req">*</span></label><input type="text" id="bk-venue" name="Venue" required></div>
+          <div class="bk-field"><label for="bk-budget">Budget <span class="req">*</span></label><input type="text" id="bk-budget" name="Budget" required></div>
+          <div class="bk-field"><label for="bk-details">Event Details <span class="req">*</span></label><textarea id="bk-details" name="Event Details" required></textarea></div>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn btn-red" type="submit" id="bk-submit">Send Booking Inquiry</button>
+        </form>
+        <div id="bk-thanks">
+          <h3>Thank You</h3>
+          <p>Your booking inquiry has been received. RockLan One will follow up with the next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+document.getElementById('booking-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  var btn = document.getElementById('bk-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var data = {};
+  new FormData(form).forEach(function (v, k) { data[k] = v; });
+  data._subject = 'Playas Club Booking Inquiry: Quisha';
+  data._template = 'table';
+  fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function (r) {
+    if (!r.ok) throw new Error('send failed');
+    form.style.display = 'none';
+    document.getElementById('bk-thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(function () {
+    document.getElementById('bk-error').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Send Booking Inquiry';
+  });
+});
+</script>
+</main>
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-lines">
+      <p class="fname">&copy; 2026 Playas Club Music Group</p>
+      <p>A RockLan One platform. Management and marketing: RockLan One Marketing Agency.</p>
+      <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
+      <div class="socials">
+        <a href="https://www.rocklanone.com" target="_blank" rel="noopener">RockLanOne.com</a>
+        <a href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

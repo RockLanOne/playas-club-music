@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Clay James, co-founder of Playas Club Music Group. Savannah raised, Atlanta made. Kappa Alpha Psi. Nupeology, Chapter 1, and the Southern Playas duo. Book Clay James." />
+<link rel="icon" href="data:," />
+<title>Clay James | The Southern Playa Blueprint | Playas Club Music Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#080507; --bg2:#100a0c; --panel:#150d10; --panel2:#1b1114;
+    --ink:#f5f0ea; --muted:#c9bcb4; --faint:#9a8b84;
+    --red:#d21f3c; --red-deep:#7a1224; --burgundy:#4a0e1a;
+    --gold:#c9a24b; --gold-soft:#e3c98a;
+    --line:rgba(245,240,234,.14); --line-gold:rgba(201,162,75,.45);
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .section{padding:84px 0}
+  .section-head{margin-bottom:38px}
+  .section-head h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+  .section-head p.lede{color:var(--muted);max-width:44rem;margin:14px 0 0;font-size:1.05rem}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(8,5,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--red)}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 11px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--gold-soft)}
+  .hero{position:relative;overflow:hidden;background:#000}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;max-width:var(--max);margin:0 auto;min-height:calc(100svh - 57px)}
+  .hero-copy{padding:64px 20px 56px 20px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .over{font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,5.6rem);line-height:.95}
+  .hero h1 .thin{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
+  .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
+  .hero-photo{position:relative;min-height:420px;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b51630}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-gold)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;max-width:56rem}
+  .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
+  .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
+  .acard{background:var(--panel);border:1px solid var(--line)}
+  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard .txt{padding:22px 22px 24px}
+  .acard h3{font-size:2.1rem;margin-bottom:4px}
+  .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+  .acard p{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+  .listen-link{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+  .listen-link:hover{color:#fff}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .about-grid figure{margin:0}
+  .about-grid figure img{width:100%}
+  .about-grid figcaption{color:var(--faint);font-size:.85rem;margin-top:10px}
+  .about-copy p{color:var(--muted);margin:0 0 16px;font-size:1.03rem}
+  .about-copy p b,.about-copy p strong{color:var(--ink)}
+  .about-copy h3{font-size:2rem;color:var(--gold-soft);margin:28px 0 10px}
+  .about-copy .pull{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--ink);margin:24px 0;padding-left:22px;border-left:3px solid var(--gold)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .pillar{background:var(--panel);border:1px solid var(--line);padding:30px 26px 26px}
+  .pillar h3{font-size:2.4rem}
+  .pillar .num{font-family:"Bebas Neue",sans-serif;color:var(--red);font-size:1rem;letter-spacing:.3em}
+  .pillar p{color:var(--muted);margin:10px 0 0}
+  .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
+  .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
+  .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card h3{font-size:2.6rem;margin-bottom:8px}
+  .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+  .store-card p{color:var(--muted);margin:0 0 14px}
+  .soon-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:5px 10px;margin-bottom:14px}
+  footer.site{border-top:1px solid var(--line);padding:44px 0 54px;background:#050304}
+  .foot-grid{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+  .foot-lines{color:var(--muted);font-size:.95rem}
+  .foot-lines p{margin:0 0 4px}
+  .foot-lines .fname{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em}
+  .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .socials a{display:inline-block;padding:9px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .socials a:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .bk-form{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .bk-field{margin-bottom:18px}
+  .bk-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-field label .req{color:var(--red)}
+  .bk-field input,.bk-field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:1rem}
+  .bk-field textarea{min-height:120px;resize:vertical}
+  .bk-field input:focus,.bk-field textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+  .bk-pills{display:flex;flex-wrap:wrap;gap:10px}
+  .bk-pill{position:relative;display:inline-block}
+  .bk-pill input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .bk-pill span{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:600;cursor:pointer}
+  .bk-pill input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+  .bk-pill input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+  .bk-flabel{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-flabel .req{color:var(--red)}
+  #bk-error{display:none;background:#3a0d14;color:#ffb3ba;border:1px solid var(--red-deep);border-radius:10px;padding:13px 16px;margin-bottom:18px}
+  #bk-thanks{display:none}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-photo{min-height:0;height:52svh;order:-1}
+    .hero-copy{padding:38px 20px 44px}
+    .artist-grid,.pillars,.store-grid,.photogrid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .section{padding:60px 0}
+    .nav{flex-wrap:wrap;gap:6px 12px;padding:10px 16px}
+    nav.links{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    nav.links a{justify-content:center;padding:8px 4px;font-size:.72rem;min-height:38px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="canonical" href="https://rocklanone.github.io/playas-club-music/clay-james.html" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Playas Club Music Group" />
+<meta property="og:title" content="Clay James | The Southern Playa Blueprint | Playas Club Music Group" />
+<meta property="og:description" content="Clay James, co-founder of Playas Club Music Group. Savannah raised, Atlanta made. Kappa Alpha Psi. Nupeology, Chapter 1, and the Southern Playas duo. Book Clay James." />
+<meta property="og:url" content="https://rocklanone.github.io/playas-club-music/clay-james.html" />
+<meta property="og:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-clay-portrait.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Clay James | The Southern Playa Blueprint | Playas Club Music Group" />
+<meta name="twitter:description" content="Clay James, co-founder of Playas Club Music Group. Savannah raised, Atlanta made. Kappa Alpha Psi. Nupeology, Chapter 1, and the Southern Playas duo. Book Clay James." />
+<meta name="twitter:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-clay-portrait.jpg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Playas Club Music Group", "url": "https://rocklanone.github.io/playas-club-music/", "image": "https://rocklanone.github.io/playas-club-music/img/playas-club-og-image.jpg", "genre": ["Hip-Hop", "R&B"], "sameAs": ["https://www.rocklanone.com", "https://www.instagram.com/pimpsweettooth"]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">PLAYAS <span>CLUB</span></a>
+    <nav class="links" aria-label="Site sections">
+      <a href="index.html">Home</a>
+      <a href="clay-james.html">Clay James</a>
+      <a href="a-pimp-named-sweet-tooth.html">Sweet Tooth</a>
+      <a href="quisha.html">Quisha</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="over">Playas Club Music Group &middot; Co-Founder</p>
+        <h1>CLAY <span class="thin">JAMES</span></h1>
+        <p class="tag-line">The Southern Playa Blueprint</p>
+        <p class="soon">Southern hip-hop artist, entrepreneur, and proud member of Kappa Alpha Psi Fraternity. Founder of Playas Club Music Group.</p>
+        <div class="btnrow">
+          <a class="btn btn-red" href="#booking">Book Clay James</a>
+          <a class="btn btn-ghost" href="https://open.spotify.com/search/Clay%20James" target="_blank" rel="noopener">Search On Spotify</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/playas-club-clay-portrait.jpg" alt="Clay James reaching toward the camera in a navy suit and hat" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">RockLan One Editorial</p>
+        <h2>From Savannah To <span style="color:var(--red)">The World</span></h2>
+      </div>
+      <div class="about-grid">
+        <figure>
+          <img src="img/playas-club-clay-standing.jpg" alt="Clay James standing in a navy suit with a floral lapel, against a light background" />
+          <figcaption>Clay James. Photography by Azu Studios.</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p>Clay James is a Southern hip-hop artist, entrepreneur, and proud member of Kappa Alpha Psi Fraternity who has built a reputation for blending authenticity, lyrical storytelling, and unapologetic Southern pride. Born in Atlanta and raised on the westside of Savannah, Georgia, his journey began not with a microphone, but with a basketball. After a string of personal hardships, his mother sent him back to Atlanta for a fresh start, a move that would set the stage for his evolution from athlete to artist.</p>
+          <p>At Georgia State University, his charisma, style, and leadership made him a standout figure in student life and Greek culture. A fraternity brother, Imari Curtis, encouraged him to step into the studio, and from the moment he touched the mic, something clicked. Mixtapes on DatPiff and a record-breaking seven-week undefeated streak on Hot 107.9's Battle Grounds positioned him as one of Atlanta's most promising new voices.</p>
+          <h3>Co-Signs From Legends: Big Boi &amp; Snoop Dogg</h3>
+          <p>Big Boi of OutKast personally invited Clay into the legendary Stankonia Studios, where he soaked up the creative energy of the Dungeon Family and learned firsthand about artistry, branding, and longevity. That momentum carried into 2016, when a breakout performance at SXSW caught the ear of Snoop Dogg's team. Within weeks, he was signed to Doggystyle Records and touring with the West Coast icon. Although internal disputes within Snoop's camp brought the partnership to an end, Clay walked away with a renewed sense of ownership, discipline, and independence.</p>
+          <blockquote class="pull">That whole experience gave me the confidence, knowledge, and business acumen to bet on myself.</blockquote>
+          <h3>Playas Club Music Group</h3>
+          <p>Armed with years of hands-on industry experience and unstoppable entrepreneurial drive, Clay founded Playas Club Music Group, a multifaceted label, management, and consulting powerhouse created to help artists thrive on their own terms. Inspired by moguls like Master P, Jay-Z, and Nipsey Hussle, his mission is rooted in teaching ownership, financial literacy, and empowerment.</p>
+          <blockquote class="pull">PCMG is a blueprint for independence. We give artists the knowledge, resources, and leverage they need to build empires, protect their rights, and create generational wealth.</blockquote>
+          <h3>The Music: Nupeology, Chapter 1</h3>
+          <p>In 2025, Clay released Nupeology, Chapter 1, a six-track statement piece that bridges his Savannah roots, Atlanta hustle, and Kappa Alpha Psi heritage. With production from Black Metaphor, Saucelord Rich, DJ Iceberg, RE, and JJR, each track carries its own tone and story, from the commanding confidence of New Face Of The League to the smooth but assertive Pimp Or Die, the competitive spirit of Wilt Chamberlain, and Nupeology, the project's cultural centerpiece, a declaration of brotherhood, discipline, and excellence.</p>
+          <h3>Moments That Defined</h3>
+          <p>His 2025 highlight reel is filled with milestones. His electric performance at the Atlanta Greek Picnic, in front of over 10,000 fans, became a defining full-circle moment. Shortly after, Clay made waves as a Diggs Boys Bourbon ambassador, joining a movement that honors Black entrepreneurship and heritage.</p>
+          <p>Whether in the boardroom or on stage, Clay James embodies the independent spirit of the South, a visionary who has turned authenticity into a lifestyle, entrepreneurship into a movement.</p>
+          <blockquote class="pull">Stay focused, keep it playa, and bet on yourself every time. Because no one can represent your vision better than you.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--bg2);border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The Music</p>
+        <h2>Singles &amp; <span style="color:var(--red)">Projects</span></h2>
+      </div>
+      <div class="about-copy" style="max-width:56rem">
+        <p><strong>Nupeology, Chapter 1 (2025).</strong> Six tracks. New Face Of The League, Pimp Or Die, Wilt Chamberlain, Nupeology, and more. The production merges soulful brass, deep 808s, and classic Southern percussion, offering listeners a cinematic journey through Clay's experiences.</p>
+        <p><strong>Front 2 Back</strong>, with Southern Playas. Over 8 million streams, exploding on Pandora's The Sauce and Southern Hip-Hop playlists.</p>
+        <p><strong>She With The Nupes</strong> (feat. Joel Love), <strong>Southern Playa Shit</strong> (feat. Messiah), <strong>Name Out Cha Mouf</strong> (feat. Southern Playas), and <strong>Pimp Or Die</strong> (feat. Kalvin Kosha).</p>
+      </div>
+      <div class="photogrid" style="margin-top:38px">
+        <img src="img/playas-club-clay-portrait.jpg" alt="Clay James reaching toward the camera" />
+        <img src="img/playas-club-clay-seated.jpg" alt="Clay James seated in a navy suit" />
+        <img src="img/playas-club-clay-standing.jpg" alt="Clay James standing in a navy suit" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="magazine">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">RockLan One Magazine</p>
+        <h2>The Full <span style="color:var(--red)">Editorial</span></h2>
+        <p class="lede">Clay James: The Southern Playa Blueprint. Photography by Azu Studios.</p>
+      </div>
+      <div class="magpages">
+        <img src="img/playas-club-clay-magazine-page-1.jpg" alt="Clay James magazine editorial, page 1: The Southern Playa Blueprint, co-signs from Big Boi and Snoop Dogg, Playas Club Music Group" loading="lazy">
+        <img src="img/playas-club-clay-magazine-page-2.jpg" alt="Clay James magazine editorial, page 2: The Music, Nupeology Chapter 1, and Southern Playas and the Sweet Tooth connection" loading="lazy">
+        <img src="img/playas-club-clay-magazine-page-3.jpg" alt="Clay James magazine editorial, page 3: Moments That Defined, The CEO Mindset, and Legacy and the Bigger Picture" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="background:linear-gradient(180deg,var(--bg),var(--burgundy) 220%)">
+    <div class="wrap">
+      <p class="kicker">Booking &amp; Management</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book Clay James</h2>
+      <p style="color:var(--muted);max-width:42rem">For bookings, features, press, and business inquiries, contact RockLan One. Management and marketing: RockLan One.</p>
+      <div class="bk-form">
+        <div id="bk-error">Something went wrong sending your inquiry. Please check your connection and try again.</div>
+        <form id="booking-form" novalidate>
+          <div class="bk-field"><label for="bk-name">Your Name <span class="req">*</span></label><input type="text" id="bk-name" name="Name" required></div>
+          <div class="bk-field"><label for="bk-email">Email Address <span class="req">*</span></label><input type="email" id="bk-email" name="Email Address" required></div>
+          <div class="bk-field"><label for="bk-phone">Phone Number <span class="req">*</span></label><input type="tel" id="bk-phone" name="Phone Number" required></div>
+          <div class="bk-field"><span class="bk-flabel">Booking Type <span class="req">*</span></span>
+            <div class="bk-pills">
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Performance" required><span>Performance</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Feature"><span>Feature</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Interview"><span>Interview</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Appearance"><span>Appearance</span></label>
+              <label class="bk-pill"><input type="radio" name="Booking Type" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <div class="bk-field"><label for="bk-date">Event Date <span class="req">*</span></label><input type="date" id="bk-date" name="Event Date" required></div>
+          <div class="bk-field"><label for="bk-loc">Event Location (City, State) <span class="req">*</span></label><input type="text" id="bk-loc" name="Event Location" required></div>
+          <div class="bk-field"><label for="bk-venue">Venue <span class="req">*</span></label><input type="text" id="bk-venue" name="Venue" required></div>
+          <div class="bk-field"><label for="bk-budget">Budget <span class="req">*</span></label><input type="text" id="bk-budget" name="Budget" required></div>
+          <div class="bk-field"><label for="bk-details">Event Details <span class="req">*</span></label><textarea id="bk-details" name="Event Details" required></textarea></div>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <button class="btn btn-red" type="submit" id="bk-submit">Send Booking Inquiry</button>
+        </form>
+        <div id="bk-thanks">
+          <h3>Thank You</h3>
+          <p>Your booking inquiry has been received. RockLan One will follow up with the next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+document.getElementById('booking-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  var btn = document.getElementById('bk-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var data = {};
+  new FormData(form).forEach(function (v, k) { data[k] = v; });
+  data._subject = 'Playas Club Booking Inquiry: Clay James';
+  data._template = 'table';
+  fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function (r) {
+    if (!r.ok) throw new Error('send failed');
+    form.style.display = 'none';
+    document.getElementById('bk-thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(function () {
+    document.getElementById('bk-error').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Send Booking Inquiry';
+  });
+});
+</script>
+</main>
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-lines">
+      <p class="fname">&copy; 2026 Playas Club Music Group</p>
+      <p>A RockLan One platform. Management and marketing: RockLan One Marketing Agency.</p>
+      <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
+      <div class="socials">
+        <a href="https://www.rocklanone.com" target="_blank" rel="noopener">RockLanOne.com</a>
+        <a href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

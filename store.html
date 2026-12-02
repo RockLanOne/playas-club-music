@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="The Playas Club Music Group store showcase. Playas Only! Clothing Co. trucker hats and the zip jacket, and YO! NUPE merch: the satin bomber jackets, Enjoy Nupe-Lanta pieces, and the Nupelanta raglan tee." />
+<link rel="icon" href="data:," />
+<title>Store | Playas Club Merch and YO! NUPE Merch | Playas Club Music Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#080507; --bg2:#100a0c; --panel:#150d10; --panel2:#1b1114;
+    --ink:#f5f0ea; --muted:#c9bcb4; --faint:#9a8b84;
+    --red:#d21f3c; --red-deep:#7a1224; --burgundy:#4a0e1a;
+    --gold:#c9a24b; --gold-soft:#e3c98a;
+    --line:rgba(245,240,234,.14); --line-gold:rgba(201,162,75,.45);
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .section{padding:84px 0}
+  .section-head{margin-bottom:38px}
+  .section-head h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+  .section-head p.lede{color:var(--muted);max-width:44rem;margin:14px 0 0;font-size:1.05rem}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(8,5,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--red)}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 11px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--gold-soft)}
+  .hero{position:relative;overflow:hidden;background:#000}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;max-width:var(--max);margin:0 auto;min-height:calc(100svh - 57px)}
+  .hero-copy{padding:64px 20px 56px 20px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .over{font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,5.6rem);line-height:.95}
+  .hero h1 .thin{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
+  .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
+  .hero-photo{position:relative;min-height:420px;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b51630}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-gold)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;max-width:56rem}
+  .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
+  .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
+  .acard{background:var(--panel);border:1px solid var(--line)}
+  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard .txt{padding:22px 22px 24px}
+  .acard h3{font-size:2.1rem;margin-bottom:4px}
+  .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+  .acard p{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+  .listen-link{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+  .listen-link:hover{color:#fff}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .about-grid figure{margin:0}
+  .about-grid figure img{width:100%}
+  .about-grid figcaption{color:var(--faint);font-size:.85rem;margin-top:10px}
+  .about-copy p{color:var(--muted);margin:0 0 16px;font-size:1.03rem}
+  .about-copy p b,.about-copy p strong{color:var(--ink)}
+  .about-copy h3{font-size:2rem;color:var(--gold-soft);margin:28px 0 10px}
+  .about-copy .pull{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--ink);margin:24px 0;padding-left:22px;border-left:3px solid var(--gold)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .pillar{background:var(--panel);border:1px solid var(--line);padding:30px 26px 26px}
+  .pillar h3{font-size:2.4rem}
+  .pillar .num{font-family:"Bebas Neue",sans-serif;color:var(--red);font-size:1rem;letter-spacing:.3em}
+  .pillar p{color:var(--muted);margin:10px 0 0}
+  .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
+  .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
+  .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card h3{font-size:2.6rem;margin-bottom:8px}
+  .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+  .store-card p{color:var(--muted);margin:0 0 14px}
+  .soon-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:5px 10px;margin-bottom:14px}
+  footer.site{border-top:1px solid var(--line);padding:44px 0 54px;background:#050304}
+  .foot-grid{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+  .foot-lines{color:var(--muted);font-size:.95rem}
+  .foot-lines p{margin:0 0 4px}
+  .foot-lines .fname{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em}
+  .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .socials a{display:inline-block;padding:9px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .socials a:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .bk-form{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .bk-field{margin-bottom:18px}
+  .bk-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-field label .req{color:var(--red)}
+  .bk-field input,.bk-field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:1rem}
+  .bk-field textarea{min-height:120px;resize:vertical}
+  .bk-field input:focus,.bk-field textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+  .bk-pills{display:flex;flex-wrap:wrap;gap:10px}
+  .bk-pill{position:relative;display:inline-block}
+  .bk-pill input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .bk-pill span{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:600;cursor:pointer}
+  .bk-pill input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+  .bk-pill input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+  .bk-flabel{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-flabel .req{color:var(--red)}
+  #bk-error{display:none;background:#3a0d14;color:#ffb3ba;border:1px solid var(--red-deep);border-radius:10px;padding:13px 16px;margin-bottom:18px}
+  #bk-thanks{display:none}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-photo{min-height:0;height:52svh;order:-1}
+    .hero-copy{padding:38px 20px 44px}
+    .artist-grid,.pillars,.store-grid,.photogrid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .section{padding:60px 0}
+    .nav{flex-wrap:wrap;gap:6px 12px;padding:10px 16px}
+    nav.links{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    nav.links a{justify-content:center;padding:8px 4px;font-size:.72rem;min-height:38px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="canonical" href="https://rocklanone.github.io/playas-club-music/store.html" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Playas Club Music Group" />
+<meta property="og:title" content="Store | Playas Club Merch and YO! NUPE Merch | Playas Club Music Group" />
+<meta property="og:description" content="The Playas Club Music Group store showcase. Playas Only! Clothing Co. trucker hats and the zip jacket, and YO! NUPE merch: the satin bomber jackets, Enjoy Nupe-Lanta pieces, and the Nupelanta raglan tee." />
+<meta property="og:url" content="https://rocklanone.github.io/playas-club-music/store.html" />
+<meta property="og:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Store | Playas Club Merch and YO! NUPE Merch | Playas Club Music Group" />
+<meta name="twitter:description" content="The Playas Club Music Group store showcase. Playas Only! Clothing Co. trucker hats and the zip jacket, and YO! NUPE merch: the satin bomber jackets, Enjoy Nupe-Lanta pieces, and the Nupelanta raglan tee." />
+<meta name="twitter:image" content="https://rocklanone.github.io/playas-club-music/img/playas-club-og-image.jpg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Playas Club Music Group", "url": "https://rocklanone.github.io/playas-club-music/", "image": "https://rocklanone.github.io/playas-club-music/img/playas-club-og-image.jpg", "genre": ["Hip-Hop", "R&B"], "sameAs": ["https://www.rocklanone.com", "https://www.instagram.com/pimpsweettooth"]}</script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">PLAYAS <span>CLUB</span></a>
+    <nav class="links" aria-label="Site sections">
+      <a href="index.html">Home</a>
+      <a href="clay-james.html">Clay James</a>
+      <a href="a-pimp-named-sweet-tooth.html">Sweet Tooth</a>
+      <a href="quisha.html">Quisha</a>
+      <a href="store.html">Store</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Playas Club Music Group</p>
+        <h2>The <span style="color:var(--red)">Store</span></h2>
+        <p class="lede">Playas Club merch from Playas Only Co. and YO! NUPE merch. This is the showcase: the pieces, the colorways, and the movement, all in one place.</p>
+      </div>
+      <div class="photogrid">
+        <img src="img/playas-club-sweet-tooth-street.jpg" alt="A Pimp Named Sweet Tooth wearing the Playas Only! red zip jacket and tan trucker hat on the street" loading="lazy">
+        <img src="img/playas-club-sweet-tooth-hat.jpg" alt="A Pimp Named Sweet Tooth wearing the tan Playas Only! trucker hat with the red circle logo" loading="lazy">
+        <img src="img/playas-club-sweet-tooth-profile.jpg" alt="A Pimp Named Sweet Tooth in profile wearing the Playas Only! zip jacket and trucker hat" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure>
+          <img src="img/playas-club-playas-only-logo.jpg" alt="Playas Only! Clothing Co. logo in white script on black">
+          <figcaption>Playas Only! Clothing Co.</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="kicker">Playas Only Co.</p>
+          <h3 style="font-size:2.6rem;margin:0 0 12px">Playas Only! <span style="color:var(--red)">Clothing</span></h3>
+          <p>The streetwear line from Clay James and A Pimp Named Sweet Tooth. Bold, grown, and unapologetic, the same energy as the music. Trucker hats in a full run of colorways and the red zip jacket with the circle patch lead the line.</p>
+          <p>For wholesale or collaboration, email <a class="listen-link" href="mailto:Info@RockLanOne.com?subject=Playas%20Only%20Clothing%20Inquiry">Info@RockLanOne.com</a>.</p>
+        </div>
+      </div>
+      <div class="artist-grid">
+        <article class="acard">
+          <img src="img/playas-club-playas-only-hat-camo.jpg" alt="Playas Only! Clothing Co. trucker hat in camouflage with the red and white logo" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Trucker Hat, Camo</h3><p>The Playas Only! script in red and white on a camo foam front trucker.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-playas-only-hat-blue.jpg" alt="Playas Only! Clothing Co. trucker hat in royal blue with the orange and white logo" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Trucker Hat, Royal Blue</h3><p>Royal blue foam front with the orange and white Playas Only! script.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-playas-only-hat-light-blue.jpg" alt="Playas Only! Clothing Co. trucker hat in light blue with the cream and teal logo and bunny mark on the brim" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Trucker Hat, Light Blue</h3><p>Light blue with the cream and teal script and the bunny mark on the brim.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-playas-only-hat-orange.jpg" alt="Playas Only! Clothing Co. trucker hat in orange with the green and white logo" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Trucker Hat, Orange</h3><p>Orange foam front with the green and white Playas Only! script.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-playas-only-hats-trio.jpg" alt="Playas Only! Clothing Co. trucker hats in black, tan and cream with the red and white logo" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">More Colorways</h3><p>Black, tan, and cream colorways with the red and white script.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-sweet-tooth-jacket.jpg" alt="Close up of the Playas Only! circle logo patch on the red zip jacket worn by A Pimp Named Sweet Tooth" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">The Zip Jacket</h3><p>The red and tan zip jacket with the Playas Only! circle patch, worn by A Pimp Named Sweet Tooth.</p></div>
+        </article>
+      </div>
+      <figure style="margin:26px 0 0">
+        <img src="img/playas-club-sweet-tooth-hats-bag.jpg" alt="A clear duffel bag full of Playas Only! trucker hats in many colorways" loading="lazy" style="width:100%">
+        <figcaption style="color:var(--faint);font-size:.85rem;margin-top:10px">The full colorway run, packed and moving.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">YO! NUPE</p>
+        <h2>YO! <span style="color:var(--red)">NUPE</span> Merch</h2>
+        <p class="lede">Clay James&rsquo;s Kappa Alpha Psi inspired line, built on brotherhood, discipline, and excellence. Home of Enjoy Nupe-Lanta and the Nupelanta raglan.</p>
+      </div>
+      <div class="artist-grid">
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-bomber-red.jpg" alt="YO! NUPE satin bomber jacket in red, front with YO! and back with NUPE over the swoosh style mark" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Satin Bomber Jacket, Red</h3><p>Red satin bomber. YO! on the front, NUPE across the back.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-bomber-black.jpg" alt="YO! NUPE satin bomber jacket in black, front with YO! and back with NUPE" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Satin Bomber Jacket, Black</h3><p>Black satin bomber. YO! on the front, NUPE across the back.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-trucker-hat.jpg" alt="Enjoy Nupe-Lanta red foam front trucker hat by OTTO" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Enjoy Nupe-Lanta Trucker Hat</h3><p>Red foam front trucker with the Enjoy Nupe-Lanta script in white.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-hoodie.jpg" alt="Enjoy Nupe-Lanta red hoodie" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Enjoy Nupe-Lanta Hoodie</h3><p>The Enjoy Nupe-Lanta script across the chest of the red hoodie.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-set-red.jpg" alt="Enjoy Nupe-Lanta tee, hoodie and crewneck set in red" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Enjoy Nupe-Lanta Set, Red</h3><p>Tee, hoodie, and crewneck in red, all carrying the Enjoy Nupe-Lanta script.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-set-cream.jpg" alt="Enjoy Nupe-Lanta tee, hoodie and crewneck set in cream" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Enjoy Nupe-Lanta Set, Cream</h3><p>Tee, hoodie, and crewneck in cream with the script in red.</p></div>
+        </article>
+        <article class="acard">
+          <img src="img/playas-club-yo-nupe-raglan.jpg" alt="Nupelanta raglan tee with the tomahawk logo, front and custom name 1911 back" loading="lazy">
+          <div class="txt"><h3 style="font-size:1.7rem">Nupelanta Raglan Tee</h3><p>White and red raglan with the tomahawk logo, and a custom back with your name over 1911.</p></div>
+        </article>
+      </div>
+      <p style="color:var(--muted);margin-top:34px;max-width:44rem">The store is a showcase for now. Drops and ordering details post here as they lock in. For bookings, visit each artist&rsquo;s page and use their booking form.</p>
+      <div class="btnrow" style="margin-top:18px">
+        <a class="btn btn-red" href="clay-james.html">Clay James</a>
+        <a class="btn btn-ghost" href="a-pimp-named-sweet-tooth.html">Sweet Tooth</a>
+        <a class="btn btn-ghost" href="quisha.html">Quisha</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-lines">
+      <p class="fname">&copy; 2026 Playas Club Music Group</p>
+      <p>A RockLan One platform. Management and marketing: RockLan One Marketing Agency.</p>
+      <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
+      <div class="socials">
+        <a href="https://www.rocklanone.com" target="_blank" rel="noopener">RockLanOne.com</a>
+        <a href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
