@@ -273,6 +273,7 @@
           <div class="bk-field"><label for="bk-budget">Budget <span class="req">*</span></label><input type="text" id="bk-budget" name="Budget" required></div>
           <div class="bk-field"><label for="bk-details">Event Details <span class="req">*</span></label><textarea id="bk-details" name="Event Details" required></textarea></div>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
           <button class="btn btn-red" type="submit" id="bk-submit">Send Booking Inquiry</button>
         </form>
         <div id="bk-thanks">
@@ -339,5 +340,6 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
     </div>
   </div>
 </footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
