@@ -263,13 +263,7 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
     }).then(function (j) {
       if (String(j.success) !== 'true') { throw new Error('send failed'); }
     }).catch(function () {
-      return fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) {
-        if (!r.ok) { throw new Error('send failed'); }
-      });
+      throw new Error('send failed');
     });
   }
   sendForm().then(function () {
