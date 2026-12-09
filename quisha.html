@@ -93,6 +93,7 @@
   .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
   .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card img{width:100%;display:block;margin:0 0 20px}
   .store-card h3{font-size:2.6rem;margin-bottom:8px}
   .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
   .store-card p{color:var(--muted);margin:0 0 14px}
@@ -159,6 +160,7 @@
       <a href="a-pimp-named-sweettooth">Sweettooth</a>
       <a href="quisha">Quisha</a>
       <a href="store">Store</a>
+      <a href="contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -172,7 +174,7 @@
         <p class="tag-line">The Hookah Queen Who Turns Life Into Anthems</p>
         <p class="soon">Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project, Metamorphosis, is on the way.</p>
         <div class="btnrow">
-          <a class="btn btn-red" href="#booking">Book Quisha</a>
+          <a class="btn btn-red" href="quisha-booking">Book Quisha</a>
           <a class="btn btn-ghost" href="https://open.spotify.com/search/Quisha" target="_blank" rel="noopener">Search On Spotify</a>
         </div>
       </div>
@@ -249,74 +251,11 @@
       <p class="kicker">Booking &amp; Management</p>
       <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book Quisha</h2>
       <p style="color:var(--muted);max-width:42rem">For bookings, features, press, and business inquiries, contact RockLan One. Management and marketing: RockLan One.</p>
-      <div class="bk-form">
-        <div id="bk-error">Something went wrong sending your inquiry. Please check your connection and try again.</div>
-        <form id="booking-form" novalidate>
-          <div class="bk-field"><label for="bk-name">Your Name <span class="req">*</span></label><input type="text" id="bk-name" name="Name" required></div>
-          <div class="bk-field"><label for="bk-email">Email Address <span class="req">*</span></label><input type="email" id="bk-email" name="Email Address" required></div>
-          <div class="bk-field"><label for="bk-phone">Phone Number <span class="req">*</span></label><input type="tel" id="bk-phone" name="Phone Number" required></div>
-          <div class="bk-field"><span class="bk-flabel">Booking Type <span class="req">*</span></span>
-            <div class="bk-pills">
-              <label class="bk-pill"><input type="radio" name="Booking Type" value="Performance" required><span>Performance</span></label>
-              <label class="bk-pill"><input type="radio" name="Booking Type" value="Feature"><span>Feature</span></label>
-              <label class="bk-pill"><input type="radio" name="Booking Type" value="Interview"><span>Interview</span></label>
-              <label class="bk-pill"><input type="radio" name="Booking Type" value="Appearance"><span>Appearance</span></label>
-              <label class="bk-pill"><input type="radio" name="Booking Type" value="Other"><span>Other</span></label>
-            </div>
-          </div>
-          <div class="bk-field"><label for="bk-date">Event Date <span class="req">*</span></label><input type="date" id="bk-date" name="Event Date" required></div>
-          <div class="bk-field"><label for="bk-loc">Event Location (City, State) <span class="req">*</span></label><input type="text" id="bk-loc" name="Event Location" required></div>
-          <div class="bk-field"><label for="bk-venue">Venue <span class="req">*</span></label><input type="text" id="bk-venue" name="Venue" required></div>
-          <div class="bk-field"><label for="bk-budget">Budget <span class="req">*</span></label><input type="text" id="bk-budget" name="Budget" required></div>
-          <div class="bk-field"><label for="bk-details">Event Details <span class="req">*</span></label><textarea id="bk-details" name="Event Details" required></textarea></div>
-          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
-          <button class="btn btn-red" type="submit" id="bk-submit">Send Booking Inquiry</button>
-        </form>
-        <div id="bk-thanks">
-          <h3>Thank You</h3>
-          <p>Your booking inquiry has been received. RockLan One will follow up with the next steps.</p>
-        </div>
+      <div class="btnrow" style="margin-top:22px">
+        <a class="btn btn-red" href="quisha-booking">Book Quisha</a>
       </div>
     </div>
   </section>
-<script>
-document.getElementById('booking-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var form = e.target;
-  if (!form.checkValidity()) { form.reportValidity(); return; }
-  var btn = document.getElementById('bk-submit');
-  btn.disabled = true; btn.textContent = 'Sending...';
-  var data = {};
-  new FormData(form).forEach(function (v, k) { data[k] = v; });
-  data._subject = 'Playas Club Booking Inquiry: Quisha';
-  data._template = 'table';
-  function sendForm() {
-    var fd = new FormData();
-    Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-    return fetch('https://rocklan-forms.rocklanone.workers.dev/', {
-      method: 'POST',
-      body: fd,
-      headers: { 'Accept': 'application/json' }
-    }).then(function (r) {
-      if (!r.ok) { throw new Error('send failed'); }
-      return r.json();
-    }).then(function (j) {
-      if (String(j.success) !== 'true') { throw new Error('send failed'); }
-    }).catch(function () {
-      throw new Error('send failed');
-    });
-  }
-  sendForm().then(function () {
-    form.style.display = 'none';
-    document.getElementById('bk-thanks').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }).catch(function () {
-    document.getElementById('bk-error').style.display = 'block';
-    btn.disabled = false; btn.textContent = 'Send Booking Inquiry';
-  });
-});
-</script>
 </main>
 <footer class="site">
   <div class="wrap foot-grid">
@@ -326,7 +265,6 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
       <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
       <div class="socials">
         <a href="https://www.rocklanone.com" target="_blank" rel="noopener">RockLanOne.com</a>
-        <a href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
       </div>
     </div>
   </div>
