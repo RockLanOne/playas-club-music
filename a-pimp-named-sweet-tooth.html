@@ -1,14 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>A Pimp Named Sweettooth | Playas Club MG</title>
-<meta http-equiv="refresh" content="0; url=a-pimp-named-sweettooth">
-<link rel="canonical" href="https://playas-club-music.rocklanone.workers.dev/a-pimp-named-sweettooth">
-<meta name="robots" content="noindex">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="A Pimp Named Sweet Tooth, co-founder of Playas Club Music Group. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce coming. Book Sweet Tooth." />
+<link rel="icon" href="data:," />
+<title>A Pimp Named Sweet Tooth | Playas Club Music Group</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VD01F7YCJM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VD01F7YCJM');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#080507; --bg2:#100a0c; --panel:#150d10; --panel2:#1b1114;
+    --ink:#f5f0ea; --muted:#c9bcb4; --faint:#9a8b84;
+    --red:#d21f3c; --red-deep:#7a1224; --burgundy:#4a0e1a;
+    --gold:#c9a24b; --gold-soft:#e3c98a;
+    --line:rgba(245,240,234,.14); --line-gold:rgba(201,162,75,.45);
+    --max:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Bebas Neue",sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95;margin:0}
+  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  .section{padding:84px 0}
+  .section-head{margin-bottom:38px}
+  .section-head h2{font-size:clamp(2.6rem,6vw,4.2rem)}
+  .section-head p.lede{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+  p{text-align:justify}
+  .hero p,.foot-lines p{text-align:left}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(8,5,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto;padding:10px 20px}
+  .brand{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
+  .brand span{color:var(--red)}
+  nav.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  nav.links a{text-decoration:none;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:10px 11px;min-height:36px;display:inline-flex;align-items:center}
+  nav.links a:hover{color:var(--gold-soft)}
+  .hero{position:relative;overflow:hidden;background:#000}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;max-width:var(--max);margin:0 auto;min-height:calc(100svh - 57px)}
+  .hero-copy{padding:64px 20px 56px 20px;display:flex;flex-direction:column;justify-content:center}
+  .hero-copy .over{font-size:.8rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  .hero h1{font-size:clamp(2.4rem,7.5vw,5.6rem);line-height:.95}
+  .hero h1 .thin{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
+  .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
+  .hero-photo{position:relative;min-height:420px;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#b51630}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-gold)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;text-align:justify}
+  .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
+  .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
+  .acard{background:var(--panel);border:1px solid var(--line)}
+  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard .txt{padding:22px 22px 24px}
+  .acard h3{font-size:2.1rem;margin-bottom:4px}
+  .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+  .acard p{color:var(--muted);margin:0 0 14px;font-size:.97rem}
+  .listen-link{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+  .listen-link:hover{color:#fff}
+  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
+  .about-grid figure{margin:0}
+  .about-grid figure img{width:100%}
+  .about-grid figcaption{color:var(--faint);font-size:.85rem;margin-top:10px}
+  .about-copy p{color:var(--muted);margin:0 0 16px;font-size:1.03rem}
+  .about-copy p b,.about-copy p strong{color:var(--ink)}
+  .about-copy h3{font-size:2rem;color:var(--gold-soft);margin:28px 0 10px}
+  .about-copy .pull{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.6rem;line-height:1.35;color:var(--ink);margin:24px 0;padding-left:22px;border-left:3px solid var(--gold)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .pillar{background:var(--panel);border:1px solid var(--line);padding:30px 26px 26px}
+  .pillar h3{font-size:2.4rem}
+  .pillar .num{font-family:"Bebas Neue",sans-serif;color:var(--red);font-size:1rem;letter-spacing:.3em}
+  .pillar p{color:var(--muted);margin:10px 0 0}
+  .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
+  .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
+  .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card img{width:100%;display:block;margin:0 0 20px}
+  .store-card h3{font-size:2.6rem;margin-bottom:8px}
+  .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
+  .store-card p{color:var(--muted);margin:0 0 14px}
+  .soon-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line-gold);padding:5px 10px;margin-bottom:14px}
+  footer.site{border-top:1px solid var(--line);padding:44px 0 54px;background:#050304}
+  .foot-grid{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+  .foot-lines{color:var(--muted);font-size:.95rem}
+  .foot-lines p{margin:0 0 4px}
+  .foot-lines .fname{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;color:var(--ink);letter-spacing:.06em}
+  .socials{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .socials a{display:inline-block;padding:9px 16px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.02em}
+  .socials a:hover{border-color:var(--gold-soft);color:var(--gold-soft)}
+  .bk-form{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .bk-field{margin-bottom:18px}
+  .bk-field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-field label .req{color:var(--red)}
+  .bk-field input,.bk-field textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink);font:inherit;font-size:1rem}
+  .bk-field textarea{min-height:120px;resize:vertical}
+  .bk-field input:focus,.bk-field textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+  .bk-pills{display:flex;flex-wrap:wrap;gap:10px}
+  .bk-pill{position:relative;display:inline-block}
+  .bk-pill input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+  .bk-pill span{display:inline-block;padding:11px 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);font-weight:600;cursor:pointer}
+  .bk-pill input:checked+span{background:var(--red);color:#fff;border-color:var(--red)}
+  .bk-pill input:focus-visible+span{outline:2px solid var(--gold);outline-offset:1px}
+  .bk-flabel{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .bk-flabel .req{color:var(--red)}
+  #bk-error{display:none;background:#3a0d14;color:#ffb3ba;border:1px solid var(--red-deep);border-radius:10px;padding:13px 16px;margin-bottom:18px}
+  #bk-thanks{display:none}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .hero-photo{min-height:0;height:52svh;order:-1}
+    .hero-copy{padding:38px 20px 44px}
+    .artist-grid,.pillars,.store-grid,.photogrid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr}
+    .section{padding:60px 0}
+    .nav{flex-wrap:wrap;gap:6px 12px;padding:10px 16px}
+    nav.links{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+    nav.links a{justify-content:center;padding:8px 4px;font-size:.72rem;min-height:38px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="canonical" href="https://playas-club-music.rocklanone.workers.dev/a-pimp-named-sweet-tooth" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Playas Club Music Group" />
+<meta property="og:title" content="A Pimp Named Sweet Tooth | Playas Club Music Group" />
+<meta property="og:description" content="A Pimp Named Sweet Tooth, co-founder of Playas Club Music Group. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce coming. Book Sweet Tooth." />
+<meta property="og:url" content="https://playas-club-music.rocklanone.workers.dev/a-pimp-named-sweet-tooth" />
+<meta property="og:image" content="https://playas-club-music.rocklanone.workers.dev/img/playas-club-sweet-tooth.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A Pimp Named Sweet Tooth | Playas Club Music Group" />
+<meta name="twitter:description" content="A Pimp Named Sweet Tooth, co-founder of Playas Club Music Group. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce coming. Book Sweet Tooth." />
+<meta name="twitter:image" content="https://playas-club-music.rocklanone.workers.dev/img/playas-club-sweet-tooth.jpg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Playas Club Music Group", "url": "https://playas-club-music.rocklanone.workers.dev/", "image": "https://playas-club-music.rocklanone.workers.dev/img/playas-club-og-image.jpg", "genre": ["Hip-Hop", "R&B"], "sameAs": ["https://www.rocklanone.com", "https://www.instagram.com/pimpsweettooth"]}</script>
 </head>
 <body>
-<p>This page has moved. <a href="a-pimp-named-sweettooth.html">A Pimp Named Sweettooth</a></p>
-<script>location.replace("a-pimp-named-sweettooth.html");</script>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="/">PLAYAS <span>CLUB</span></a>
+    <nav class="links" aria-label="Site sections">
+      <a href="/">Home</a>
+      <a href="clay-james">Clay James</a>
+      <a href="a-pimp-named-sweet-tooth">Sweet Tooth</a>
+      <a href="quisha">Quisha</a>
+      <a href="store">Store</a>
+      <a href="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="over">Playas Club Music Group &middot; Co-Founder</p>
+        <h1>A PIMP NAMED <span class="thin">SWEETTOOTH</span></h1>
+        <p class="tag-line">One Name. One Unforgettable Flavor.</p>
+        <p class="soon">A Pimp Named Sweet Tooth. First deal at 14. Signed and toured with Snoop Dogg. Pimp Juice and Sweet Sauce on the way.</p>
+        <div class="btnrow">
+          <a class="btn btn-red" href="a-pimp-named-sweet-tooth-booking">Book Sweet Tooth</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweet Tooth in a floral suit with an orange paisley tie and a red rose lapel pin" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bio">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The Bio</p>
+        <h2>A Pimp Named <span style="color:var(--red)">Sweet Tooth</span></h2>
+      </div>
+      <div class="about-grid">
+        <figure>
+          <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweet Tooth in a floral suit with an orange paisley tie" />
+          <figcaption>A Pimp Named Sweet Tooth.</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p>Meet A Pimp Named Sweet Tooth &mdash; an artist whose name is just as unforgettable as his presence. With a career rooted in music practically his entire life, Sweet Tooth brings years of experience, charisma, clever wordplay, and undeniable swagger to the microphone. Originally from Greenville, South Carolina, Sweet Tooth made his way to Atlanta, Georgia, determined to turn his passion for music into a lasting legacy. His journey in the industry began at an incredibly young age, securing his first record deal at just 14 years old. Throughout his career, he has continued to build his name, experience, and reputation, including signing and touring with legendary hip-hop icon Snoop Dogg. Never one to limit himself to being just an artist, Sweet Tooth expanded his vision into entrepreneurship and music ownership. Alongside his business partner and Co-Founder Clay James, they established Playas Club Music Group, creating a platform for creativity, independence, and the next generation of music. The two also share a musical connection as Southern Playas, a rap duo bringing together the talents and chemistry of Clay James and Sweet Tooth. Beyond music, the two entrepreneurs have expanded their brand into fashion with their streetwear clothing line, Playas Only Co., further establishing their presence as artists, executives, and businessmen. Known for his smooth delivery, witty punchlines, slick lyrical storytelling, grown-man energy, and larger-than-life personality, Sweet Tooth continues to carve out his own lane. A Pimp Named Sweet Tooth is simply poetic, and embodies confidence, originality, and unapologetic individuality. With several highly anticipated projects on the horizon, including Pimp Juice and Sweet Sauce, Sweet Tooth is preparing to deliver a fresh dose of flavor to the music scene. He&rsquo;s not here to follow trends. He&rsquo;s here to create moments, build a legacy, and leave an undeniable mark on the culture. One name. One unforgettable flavor.</p>
+          <h3>The Music</h3>
+          <p><strong>Pimp Juice</strong> and <strong>Sweet Sauce</strong>, two highly anticipated projects, are on the horizon. Sweet Tooth is also featured on <strong>Taught To Be A Pimp</strong> from Clay James&rsquo;s Kool Water EP, and on <strong>Front 2 Back</strong> with Southern Playas, over 8 million streams.</p>
+          <p>For the latest music, search <a class="listen-link" href="https://open.spotify.com/search/A%20Pimp%20Named%20Sweet%20Tooth" target="_blank" rel="noopener">A Pimp Named Sweet Tooth on Spotify</a> and follow <a class="listen-link" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">@pimpsweettooth on Instagram</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="background:linear-gradient(180deg,var(--bg),var(--burgundy) 220%)">
+    <div class="wrap">
+      <p class="kicker">Booking &amp; Management</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book A Pimp Named Sweet Tooth</h2>
+      <p style="color:var(--muted)">For bookings, features, press, and business inquiries, contact RockLan One.</p>
+      <div class="btnrow" style="margin-top:22px">
+        <a class="btn btn-red" href="a-pimp-named-sweet-tooth-booking">Book A Pimp Named Sweet Tooth</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-lines">
+      <p class="fname">&copy; 2026 Playas Club Music Group</p>
+      <p>Marketing and Booking: RockLan One</p>
+      <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
+    </div>
+  </div>
+</footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
