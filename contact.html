@@ -151,12 +151,23 @@
 <meta name="twitter:description" content="Contact Playas Club Music Group. Bookings, features, press, and business inquiries through RockLan One Marketing Agency." />
 <meta name="twitter:image" content="https://playas-club-music.rocklanone.workers.dev/img/playas-club-og-image.jpg" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "MusicGroup", "name": "Playas Club Music Group", "url": "https://playas-club-music.rocklanone.workers.dev/", "image": "https://playas-club-music.rocklanone.workers.dev/img/playas-club-og-image.jpg", "genre": ["Hip-Hop", "R&B"], "sameAs": ["https://www.rocklanone.com", "https://www.instagram.com/pimpsweettooth"]}</script>
+<style>
+/* Mobile menu button (Powered By pattern) */
+.menu-btn{display:none}
+@media(max-width:900px){
+.menu-btn{display:block;background:none;border:1px solid var(--line);color:var(--ink);border-radius:3px;padding:10px 13px;font:inherit;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-left:auto}
+header.site .links{display:none}
+header.site .links.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;position:absolute;top:100%;left:0;right:0;background:rgba(8,5,7,.98);border-bottom:1px solid var(--line);padding:24px;margin-left:0;width:auto;z-index:49}
+header.site .links.open a{justify-content:flex-start;padding:10px 11px}
+}
+</style>
 </head>
 <body>
 <header class="site">
   <div class="nav">
     <a class="brand" href="/">PLAYAS <span>CLUB</span></a>
-    <nav class="links" aria-label="Site sections">
+    <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav class="links" id="site-nav" aria-label="Site sections">
       <a href="/">Home</a>
       <a href="clay-james">Clay James</a>
       <a href="a-pimp-named-sweet-tooth">Sweet Tooth</a>
@@ -241,5 +252,8 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
   </div>
 </footer>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function(){if(window.__rlMenuInit)return;window.__rlMenuInit=true;document.addEventListener('click',function(e){var b=e.target.closest('[data-menu-btn]');if(!b)return;var n=document.getElementById(b.getAttribute('aria-controls'));if(!n)return;var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o);});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;document.querySelectorAll('[data-menu-btn][aria-expanded="true"]').forEach(function(b){b.setAttribute('aria-expanded','false');var n=document.getElementById(b.getAttribute('aria-controls'));if(n)n.classList.remove('open');});});})();
+</script>
 </body>
 </html>
