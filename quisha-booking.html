@@ -30,7 +30,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;height:auto}
   a{color:inherit}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
@@ -71,7 +71,7 @@
   .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
   .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
   .acard{background:var(--panel);border:1px solid var(--line)}
-  .acard img{width:100%;aspect-ratio:1100/1425;object-fit:cover;background:#000}
+  .acard img{width:100%;height:auto;background:#000}
   .acard .txt{padding:22px 22px 24px}
   .acard h3{font-size:2.1rem;margin-bottom:4px}
   .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
@@ -80,7 +80,7 @@
   .listen-link:hover{color:#fff}
   .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start}
   .about-grid figure{margin:0}
-  .about-grid figure img{width:100%}
+  .about-grid figure img{width:100%;height:auto}
   .about-grid figcaption{color:var(--faint);font-size:.85rem;margin-top:10px}
   .about-copy p{color:var(--muted);margin:0 0 16px;font-size:1.03rem}
   .about-copy p b,.about-copy p strong{color:var(--ink)}
@@ -94,10 +94,10 @@
   .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
   .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
   .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .photogrid img{width:100%;aspect-ratio:1100/1425;object-fit:cover}
+  .photogrid img{width:100%;height:auto}
   .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
-  .store-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin:0 0 20px}
+  .store-card img{width:100%;height:auto;display:block;margin:0 0 20px}
   .store-card h3{font-size:2.6rem;margin-bottom:8px}
   .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
   .store-card p{color:var(--muted);margin:0 0 14px}
