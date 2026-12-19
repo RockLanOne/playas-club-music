@@ -58,7 +58,9 @@
   .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
   .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
   .hero-photo{position:relative;min-height:420px;background:#000}
-  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%}
+  .hero-photo img.hero-bg{object-fit:cover;filter:blur(28px) brightness(.5);transform:scale(1.15)}
+  .hero-photo img.hero-fg{object-fit:contain}
   .btnrow{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
   .btn-red{background:var(--red);color:#fff}
@@ -69,7 +71,7 @@
   .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
   .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
   .acard{background:var(--panel);border:1px solid var(--line)}
-  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard img{width:100%;aspect-ratio:1100/1425;object-fit:cover;background:#000}
   .acard .txt{padding:22px 22px 24px}
   .acard h3{font-size:2.1rem;margin-bottom:4px}
   .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
@@ -92,7 +94,7 @@
   .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
   .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
   .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .photogrid img{width:100%;aspect-ratio:1100/1425;object-fit:cover}
   .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
   .store-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin:0 0 20px}
@@ -191,7 +193,8 @@ header.site .links.open a{justify-content:flex-start;padding:10px 11px}
         </div>
       </div>
       <div class="hero-photo">
-        <img src="img/playas-club-clay-seated.jpg" alt="Clay James seated in a navy suit, co-founder of Playas Club Music Group"  width="1066" height="1380" />
+        <img class="hero-bg" src="img/playas-club-clay-seated.jpg" alt="" aria-hidden="true" width="1066" height="1380" />
+        <img class="hero-fg" src="img/playas-club-clay-seated.jpg" alt="Clay James seated in a navy suit, co-founder of Playas Club Music Group" width="1066" height="1380" />
       </div>
     </div>
   </section>

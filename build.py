@@ -9,7 +9,6 @@ import io, os, re, subprocess, json
 
 BASE = "https://playas-club-music.rocklanone.workers.dev"
 OUT = "/home/hatch/workspace/playas-club-site"
-ALIAS = "https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682"
 
 CSS = """
   :root{
@@ -33,7 +32,9 @@ CSS = """
   .section{padding:84px 0}
   .section-head{margin-bottom:38px}
   .section-head h2{font-size:clamp(2.6rem,6vw,4.2rem)}
-  .section-head p.lede{color:var(--muted);max-width:44rem;margin:14px 0 0;font-size:1.05rem}
+  .section-head p.lede{color:var(--muted);margin:14px 0 0;font-size:1.05rem}
+  p{text-align:justify}
+  .hero p,.foot-lines p{text-align:left}
   header.site{position:sticky;top:0;z-index:50;background:rgba(8,5,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:18px;max-width:var(--max);margin:0 auto;padding:10px 20px}
   .brand{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:.08em;text-decoration:none;white-space:nowrap}
@@ -50,18 +51,20 @@ CSS = """
   .hero .tag-line{font-family:"Bebas Neue",sans-serif;font-size:clamp(1.5rem,3.4vw,2.3rem);letter-spacing:.06em;color:var(--gold-soft);margin:18px 0 4px}
   .hero .soon{color:var(--muted);font-size:1.05rem;margin:0 0 26px}
   .hero-photo{position:relative;min-height:420px;background:#000}
-  .hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:#000}
+  .hero-photo img{position:absolute;inset:0;width:100%;height:100%}
+  .hero-photo img.hero-bg{object-fit:cover;filter:blur(28px) brightness(.5);transform:scale(1.15)}
+  .hero-photo img.hero-fg{object-fit:contain}
   .btnrow{display:flex;gap:12px;flex-wrap:wrap}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid transparent;cursor:pointer}
   .btn-red{background:var(--red);color:#fff}
   .btn-red:hover{background:#b51630}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-gold)}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold-soft)}
-  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;max-width:56rem}
+  .big-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.45rem,3.2vw,2.05rem);line-height:1.4;color:var(--ink);border-left:3px solid var(--red);padding:6px 0 6px 26px;margin:36px 0 8px;text-align:justify}
   .big-quote + .attrib{color:var(--gold);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin:0 0 10px 29px}
   .artist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px;margin-top:34px}
   .acard{background:var(--panel);border:1px solid var(--line)}
-  .acard img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#000}
+  .acard img{width:100%;aspect-ratio:1100/1425;object-fit:cover;background:#000}
   .acard .txt{padding:22px 22px 24px}
   .acard h3{font-size:2.1rem;margin-bottom:4px}
   .acard .role{color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
@@ -84,9 +87,10 @@ CSS = """
   .magpages{display:grid;gap:26px;max-width:860px;margin:0 auto}
   .magpages img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#0d0d0f}
   .photogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .photogrid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  .photogrid img{width:100%;aspect-ratio:1100/1425;object-fit:cover}
   .store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .store-card{background:var(--panel);border:1px solid var(--line);padding:34px 30px}
+  .store-card img{width:100%;display:block;margin:0 0 20px}
   .store-card h3{font-size:2.6rem;margin-bottom:8px}
   .store-card .tagline{color:var(--gold);font-weight:700;font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px}
   .store-card p{color:var(--muted);margin:0 0 14px}
@@ -136,9 +140,10 @@ NAV = """<header class="site">
     <nav class="links" aria-label="Site sections">
       <a href="/">Home</a>
       <a href="clay-james">Clay James</a>
-      <a href="a-pimp-named-sweettooth">Sweettooth</a>
+      <a href="a-pimp-named-sweet-tooth">Sweet Tooth</a>
       <a href="quisha">Quisha</a>
       <a href="store">Store</a>
+      <a href="contact">Contact</a>
     </nav>
   </div>
 </header>"""
@@ -193,15 +198,12 @@ def page(title, desc, slug, og_img, body, extra_head=""):
   <div class="wrap foot-grid">
     <div class="foot-lines">
       <p class="fname">&copy; 2026 Playas Club Music Group</p>
-      <p>A RockLan One platform. Management and marketing: RockLan One Marketing Agency.</p>
+      <p>Marketing and Booking: RockLan One</p>
       <p>For bookings, press, and business inquiries: <a href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a></p>
-      <div class="socials">
-        <a href="https://www.rocklanone.com" target="_blank" rel="noopener">RockLanOne.com</a>
-        <a href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
-      </div>
     </div>
   </div>
 </footer>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
 """
@@ -212,7 +214,7 @@ def booking_form(artist, subject):
     <div class="wrap">
       <p class="kicker">Booking &amp; Management</p>
       <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book {artist}</h2>
-      <p style="color:var(--muted);max-width:42rem">For bookings, features, press, and business inquiries, contact RockLan One. Management and marketing: RockLan One.</p>
+      <p style="color:var(--muted)">For bookings, features, press, and business inquiries, contact RockLan One.</p>
       <div class="bk-form">
         <div id="bk-error">Something went wrong sending your inquiry. Please check your connection and try again.</div>
         <form id="booking-form" novalidate>
@@ -234,6 +236,7 @@ def booking_form(artist, subject):
           <div class="bk-field"><label for="bk-budget">Budget <span class="req">*</span></label><input type="text" id="bk-budget" name="Budget" required></div>
           <div class="bk-field"><label for="bk-details">Event Details <span class="req">*</span></label><textarea id="bk-details" name="Event Details" required></textarea></div>
           <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
           <button class="btn btn-red" type="submit" id="bk-submit">Send Booking Inquiry</button>
         </form>
         <div id="bk-thanks">
@@ -267,13 +270,7 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
     }}).then(function (j) {{
       if (String(j.success) !== 'true') {{ throw new Error('send failed'); }}
     }}).catch(function () {{
-      return fetch('{ALIAS}', {{
-        method: 'POST',
-        headers: {{ 'Content-Type': 'application/json', 'Accept': 'application/json' }},
-        body: JSON.stringify(data)
-      }}).then(function (r) {{
-        if (!r.ok) {{ throw new Error('send failed'); }}
-      }});
+      throw new Error('send failed');
     }});
   }}
   sendForm().then(function () {{
@@ -287,23 +284,38 @@ document.getElementById('booking-form').addEventListener('submit', function (e) 
 }});
 </script>"""
 
+
+def booking_cta(artist, href, ig_handle, ig_url):
+    return f"""
+  <section class="section" id="booking" style="background:linear-gradient(180deg,var(--bg),var(--burgundy) 220%)">
+    <div class="wrap">
+      <p class="kicker">Booking &amp; Management</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Book {artist}</h2>
+      <p style="color:var(--muted)">For bookings, features, press, and business inquiries, contact RockLan One.</p>
+      <div class="btnrow" style="margin-top:22px">
+        <a class="btn btn-red" href="{href}">Book {artist}</a>
+        <a class="btn btn-ghost" href="{ig_url}" target="_blank" rel="noopener">Instagram: {ig_handle}</a>
+      </div>
+    </div>
+  </section>"""
+
 # ---------------- Pages ----------------
 
 INDEX_BODY = """
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="over">A RockLan One Platform</p>
         <h1>PLAYAS <span class="thin">CLUB</span><br>MUSIC GROUP</h1>
         <p class="tag-line">Creativity. Independence. The Next Generation.</p>
-        <p class="soon">Home of Clay James, A Pimp Named Sweettooth, and Quisha. Founded in Atlanta, built on ownership, and moving the culture forward, one record at a time.</p>
+        <p class="soon">Home of Clay James, A Pimp Named Sweet Tooth, and Quisha. Founded in Atlanta, built on ownership, and moving the culture forward, one record at a time.</p>
         <div class="btnrow">
           <a class="btn btn-red" href="#artists">Meet The Artists</a>
           <a class="btn btn-ghost" href="store">Visit The Store</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="img/playas-club-clay-seated.jpg" alt="Clay James seated in a navy suit, co-founder of Playas Club Music Group" />
+        <img class="hero-bg" src="img/playas-club-clay-seated.jpg" alt="" aria-hidden="true" />
+        <img class="hero-fg" src="img/playas-club-clay-seated.jpg" alt="Clay James seated in a navy suit, co-founder of Playas Club Music Group" />
       </div>
     </div>
   </section>
@@ -320,9 +332,9 @@ INDEX_BODY = """
           <figcaption>Quisha, from her RockLan One Magazine editorial. Photography by Azu Studios.</figcaption>
         </figure>
         <div class="about-copy">
-          <p>Playas Club Music Group was established by <strong>Clay James</strong> and <strong>A Pimp Named Sweettooth</strong>, as a platform for creativity, independence, and the next generation of music.</p>
+          <p>Playas Club Music Group was established by <strong>Clay James</strong> and <strong>A Pimp Named Sweet Tooth</strong>, as a platform for creativity, independence, and the next generation of music.</p>
           <p>What began as a small, self-funded collective of creatives has quickly evolved into a full-service ecosystem offering artist development, brand strategy, content production, and digital distribution. Under Clay's leadership, the group has partnered with producers, videographers, publicists, and marketing professionals to provide a one-stop shop for independent success.</p>
-          <p>The roster now runs three deep: Clay James, the Southern Playa blueprint; A Pimp Named Sweettooth, the smooth-talking original; and <strong>Quisha</strong>, the Hookah Queen turning life into anthems.</p>
+          <p>The roster now runs three deep: Clay James, the Southern Playa blueprint; A Pimp Named Sweet Tooth, the smooth-talking original; and <strong>Quisha</strong>, the Hookah Queen turning life into anthems.</p>
           <blockquote class="big-quote">We give artists the knowledge, resources, and leverage they need to build empires, protect their rights, and create generational wealth.</blockquote>
           <p class="attrib">Clay James, Founder, Playas Club Music Group</p>
           <p>Beyond music, the founders have expanded the brand into fashion with their streetwear clothing line, <strong>Playas Only! Clothing Co.</strong>, and the <strong>YO! NUPE</strong> line, further establishing their presence as artists, executives, and businessmen. Quisha carries her own merch line, <strong>Qui Qui Yo Fav Tete</strong>, with the Third Eye Hockey jersey, the Lemonytitts tank, and more. All three lines live in the store.</p>
@@ -336,7 +348,7 @@ INDEX_BODY = """
       <div class="section-head">
         <p class="kicker">The Roster</p>
         <h2>The Artists</h2>
-        <p class="lede">Three artists, three lanes, one movement. Each artist has their own page, their own story, and their own booking form.</p>
+        <p class="lede">Three artists, three lanes, one movement. Each artist has their own page, their own story, and their own booking page.</p>
       </div>
       <div class="artist-grid">
         <article class="acard">
@@ -349,12 +361,12 @@ INDEX_BODY = """
           </div>
         </article>
         <article class="acard">
-          <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweettooth in a floral suit with an orange paisley tie" />
+          <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweet Tooth in a floral suit with an orange paisley tie" />
           <div class="txt">
-            <h3>A Pimp Named Sweettooth</h3>
+            <h3>A Pimp Named Sweet Tooth</h3>
             <p class="role">Co-Founder, Playas Club Music Group</p>
-            <p>A Pimp Named Sweettooth. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce on the way.</p>
-            <a class="listen-link" href="a-pimp-named-sweettooth">View Sweettooth</a>
+            <p>A Pimp Named Sweet Tooth. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce on the way.</p>
+            <a class="listen-link" href="a-pimp-named-sweet-tooth">View Sweet Tooth</a>
           </div>
         </article>
         <article class="acard">
@@ -376,14 +388,14 @@ INDEX_BODY = """
         <p class="kicker">Southern Playas</p>
         <h2>Two Playas, <span style="color:var(--red)">One Sound</span></h2>
       </div>
-      <div class="about-copy" style="max-width:56rem">
-        <p>Clay James and A Pimp Named Sweettooth share a musical connection as <strong>Southern Playas</strong>, a rap duo bringing together the talents and chemistry of Clay James and Sweettooth. The two connected through their mutual friend and manager Imari Curtis, instantly recognizing their shared love for soulful Southern production and storytelling.</p>
+      <div class="about-copy">
+        <p>Clay James and A Pimp Named Sweet Tooth share a musical connection as <strong>Southern Playas</strong>, a rap duo bringing together the talents and chemistry of Clay James and Sweet Tooth. The two connected through their mutual friend and manager Imari Curtis, instantly recognizing their shared love for soulful Southern production and storytelling.</p>
         <p>Their breakthrough single, <strong>Front 2 Back</strong>, solidified their chemistry, exploding on Pandora's The Sauce and Southern Hip-Hop playlists and accumulating over 8 million streams. The record became an anthem for independence and Southern excellence, drawing comparisons to the golden age of Atlanta rap.</p>
-        <p class="pull">Balancing Clay's suave, reflective storytelling with Sweettooth's sharp, witty delivery, Southern Playas fuses live instrumentation, pimp-inspired aesthetics, and conscious lyricism into one sound.</p>
+        <p class="pull">Balancing Clay's suave, reflective storytelling with Sweet Tooth's sharp, witty delivery, Southern Playas fuses live instrumentation, pimp-inspired aesthetics, and conscious lyricism into one sound.</p>
       </div>
       <div class="pillars">
         <div class="pillar"><p class="num">01</p><h3>Clay James</h3><p>Nupeology, Chapter 1. Six tracks of Southern greatness and fraternity pride, produced by Black Metaphor, Saucelord Rich, DJ Iceberg, RE, and JJR.</p></div>
-        <div class="pillar"><p class="num">02</p><h3>Sweettooth</h3><p>Pimp Juice and Sweet Sauce, two highly anticipated projects on the horizon, carrying the flavor forward.</p></div>
+        <div class="pillar"><p class="num">02</p><h3>Sweet Tooth</h3><p>Pimp Juice and Sweet Sauce, two highly anticipated projects on the horizon, carrying the flavor forward.</p></div>
         <div class="pillar"><p class="num">03</p><h3>Quisha</h3><p>Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project Metamorphosis is her most vulnerable body of work to date.</p></div>
       </div>
     </div>
@@ -406,7 +418,7 @@ INDEX_BODY = """
         <div class="store-card">
           <h3>PLAYAS CLUB Collection</h3>
           <p class="tagline">Playas Only! Clothing Co.</p>
-          <p>The streetwear line from Clay James and A Pimp Named Sweettooth: the red and tan zip jacket and the trucker hats in every colorway, worn by Sweettooth himself.</p>
+          <p>The streetwear line from Clay James and A Pimp Named Sweet Tooth: the red and tan zip jacket and the trucker hats in every colorway, worn by Sweet Tooth himself.</p>
           <a class="listen-link" href="playas-club-collection">View The Collection</a>
         </div>
         <div class="store-card">
@@ -428,12 +440,13 @@ CLAY_BODY = """
         <p class="tag-line">The Southern Playa Blueprint</p>
         <p class="soon">Southern hip-hop artist, entrepreneur, and proud member of Kappa Alpha Psi Fraternity. Founder of Playas Club Music Group.</p>
         <div class="btnrow">
-          <a class="btn btn-red" href="#booking">Book Clay James</a>
+          <a class="btn btn-red" href="clay-james-booking">Book Clay James</a>
           <a class="btn btn-ghost" href="https://open.spotify.com/search/Clay%20James" target="_blank" rel="noopener">Search On Spotify</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="img/playas-club-clay-portrait.jpg" alt="Clay James reaching toward the camera in a navy suit and hat" />
+        <img class="hero-bg" src="img/playas-club-clay-portrait.jpg" alt="" aria-hidden="true" />
+        <img class="hero-fg" src="img/playas-club-clay-portrait.jpg" alt="Clay James reaching toward the camera in a navy suit and hat" />
       </div>
     </div>
   </section>
@@ -475,10 +488,10 @@ CLAY_BODY = """
         <p class="kicker">The Music</p>
         <h2>Singles &amp; <span style="color:var(--red)">Projects</span></h2>
       </div>
-      <div class="about-copy" style="max-width:56rem">
+      <div class="about-copy">
         <p><strong>Nupeology, Chapter 1 (2025).</strong> Six tracks. New Face Of The League, Pimp Or Die, Wilt Chamberlain, Nupeology, and more. The production merges soulful brass, deep 808s, and classic Southern percussion, offering listeners a cinematic journey through Clay's experiences.</p>
         <p><strong>Front 2 Back</strong>, with Southern Playas. Over 8 million streams, exploding on Pandora's The Sauce and Southern Hip-Hop playlists.</p>
-        <p><strong>She With The Nupes</strong> (feat. Joel Love), <strong>Southern Playa Shit</strong> (feat. A Pimp Named Sweettooth), <strong>Name Out Cha Mouf</strong> (feat. Southern Playas), and <strong>Pimp Or Die</strong> (feat. Kalvin Kosha).</p>
+        <p><strong>She With The Nupes</strong> (feat. Joel Love), <strong>Southern Playa Shit</strong> (feat. A Pimp Named Sweet Tooth), <strong>Name Out Cha Mouf</strong> (feat. Southern Playas), and <strong>Pimp Or Die</strong> (feat. Kalvin Kosha).</p>
       </div>
       <div class="photogrid" style="margin-top:38px">
         <img src="img/playas-club-clay-portrait.jpg" alt="Clay James reaching toward the camera" />
@@ -488,37 +501,24 @@ CLAY_BODY = """
     </div>
   </section>
 
-  <section class="section" id="magazine">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">RockLan One Magazine</p>
-        <h2>The Full <span style="color:var(--red)">Editorial</span></h2>
-        <p class="lede">Clay James: The Southern Playa Blueprint. Photography by Azu Studios.</p>
-      </div>
-      <div class="magpages">
-        <img src="img/playas-club-clay-magazine-page-1.jpg" alt="Clay James magazine editorial, page 1: The Southern Playa Blueprint, co-signs from Big Boi and Snoop Dogg, Playas Club Music Group" loading="lazy">
-        <img src="img/playas-club-clay-magazine-page-2.jpg" alt="Clay James magazine editorial, page 2: The Music, Nupeology Chapter 1, and Southern Playas and the Sweettooth connection" loading="lazy">
-        <img src="img/playas-club-clay-magazine-page-3.jpg" alt="Clay James magazine editorial, page 3: Moments That Defined, The CEO Mindset, and Legacy and the Bigger Picture" loading="lazy">
-      </div>
-    </div>
-  </section>
-""" + booking_form("Clay James", "Playas Club Booking Inquiry: Clay James")
+""" + booking_cta("Clay James", "clay-james-booking", "@whoisclayjames", "https://www.instagram.com/whoisclayjames")
 
 SWEET_BODY = """
   <section class="hero">
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="over">Playas Club Music Group &middot; Co-Founder</p>
-        <h1>A PIMP NAMED <span class="thin">SWEETTOOTH</span></h1>
+        <h1>A PIMP NAMED <span class="thin">SWEET TOOTH</span></h1>
         <p class="tag-line">One Name. One Unforgettable Flavor.</p>
-        <p class="soon">A Pimp Named Sweettooth. First deal at 14. Signed and toured with Snoop Dogg. Pimp Juice and Sweet Sauce on the way.</p>
+        <p class="soon">A Pimp Named Sweet Tooth. First deal at 14. Signed and toured with Snoop Dogg. Pimp Juice and Sweet Sauce on the way.</p>
         <div class="btnrow">
-          <a class="btn btn-red" href="#booking">Book Sweettooth</a>
+          <a class="btn btn-red" href="a-pimp-named-sweet-tooth-booking">Book Sweet Tooth</a>
           <a class="btn btn-ghost" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">Instagram: @pimpsweettooth</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweettooth in a floral suit with an orange paisley tie and a red rose lapel pin" />
+        <img class="hero-bg" src="img/playas-club-sweet-tooth.jpg" alt="" aria-hidden="true" />
+        <img class="hero-fg" src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweet Tooth in a floral suit with an orange paisley tie and a red rose lapel pin" />
       </div>
     </div>
   </section>
@@ -527,23 +527,23 @@ SWEET_BODY = """
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The Bio</p>
-        <h2>A Pimp Named <span style="color:var(--red)">Sweettooth</span></h2>
+        <h2>A Pimp Named <span style="color:var(--red)">Sweet Tooth</span></h2>
       </div>
       <div class="about-grid">
         <figure>
-          <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweettooth in a floral suit with an orange paisley tie" />
-          <figcaption>A Pimp Named Sweettooth.</figcaption>
+          <img src="img/playas-club-sweet-tooth.jpg" alt="A Pimp Named Sweet Tooth in a floral suit with an orange paisley tie" />
+          <figcaption>A Pimp Named Sweet Tooth.</figcaption>
         </figure>
         <div class="about-copy">
-          <p>Meet A Pimp Named Sweettooth &mdash; an artist whose name is just as unforgettable as his presence. With a career rooted in music practically his entire life, Sweettooth brings years of experience, charisma, clever wordplay, and undeniable swagger to the microphone. Originally from Greenville, South Carolina, Sweettooth made his way to Atlanta, Georgia, determined to turn his passion for music into a lasting legacy. His journey in the industry began at an incredibly young age, securing his first record deal at just 14 years old. Throughout his career, he has continued to build his name, experience, and reputation, including signing and touring with legendary hip-hop icon Snoop Dogg. Never one to limit himself to being just an artist, Sweettooth expanded his vision into entrepreneurship and music ownership. Alongside his business partner and Co-Founder Clay James, they established Playas Club Music Group, creating a platform for creativity, independence, and the next generation of music. The two also share a musical connection as Southern Playas, a rap duo bringing together the talents and chemistry of Clay James and Sweettooth. Beyond music, the two entrepreneurs have expanded their brand into fashion with their streetwear clothing line, Playas Only Co., further establishing their presence as artists, executives, and businessmen. Known for his smooth delivery, witty punchlines, slick lyrical storytelling, grown-man energy, and larger-than-life personality, Sweettooth continues to carve out his own lane. A Pimp Named Sweettooth is simply poetic, and embodies confidence, originality, and unapologetic individuality. With several highly anticipated projects on the horizon, including Pimp Juice and Sweet Sauce, Sweettooth is preparing to deliver a fresh dose of flavor to the music scene. He&rsquo;s not here to follow trends. He&rsquo;s here to create moments, build a legacy, and leave an undeniable mark on the culture. One name. One unforgettable flavor.</p>
+          <p>Meet A Pimp Named Sweet Tooth &mdash; an artist whose name is just as unforgettable as his presence. With a career rooted in music practically his entire life, Sweet Tooth brings years of experience, charisma, clever wordplay, and undeniable swagger to the microphone. Originally from Greenville, South Carolina, Sweet Tooth made his way to Atlanta, Georgia, determined to turn his passion for music into a lasting legacy. His journey in the industry began at an incredibly young age, securing his first record deal at just 14 years old. Throughout his career, he has continued to build his name, experience, and reputation, including signing and touring with legendary hip-hop icon Snoop Dogg. Never one to limit himself to being just an artist, Sweet Tooth expanded his vision into entrepreneurship and music ownership. Alongside his business partner and Co-Founder Clay James, they established Playas Club Music Group, creating a platform for creativity, independence, and the next generation of music. The two also share a musical connection as Southern Playas, a rap duo bringing together the talents and chemistry of Clay James and Sweet Tooth. Beyond music, the two entrepreneurs have expanded their brand into fashion with their streetwear clothing line, Playas Only Co., further establishing their presence as artists, executives, and businessmen. Known for his smooth delivery, witty punchlines, slick lyrical storytelling, grown-man energy, and larger-than-life personality, Sweet Tooth continues to carve out his own lane. A Pimp Named Sweet Tooth is simply poetic, and embodies confidence, originality, and unapologetic individuality. With several highly anticipated projects on the horizon, including Pimp Juice and Sweet Sauce, Sweet Tooth is preparing to deliver a fresh dose of flavor to the music scene. He&rsquo;s not here to follow trends. He&rsquo;s here to create moments, build a legacy, and leave an undeniable mark on the culture. One name. One unforgettable flavor.</p>
           <h3>The Music</h3>
-          <p><strong>Pimp Juice</strong> and <strong>Sweet Sauce</strong>, two highly anticipated projects, are on the horizon. Sweettooth is also featured on <strong>Taught To Be A Pimp</strong> from Clay James&rsquo;s Kool Water EP, and on <strong>Front 2 Back</strong> with Southern Playas, over 8 million streams.</p>
-          <p>For the latest music, search <a class="listen-link" href="https://open.spotify.com/search/A%20Pimp%20Named%20Sweettooth" target="_blank" rel="noopener">A Pimp Named Sweettooth on Spotify</a> and follow <a class="listen-link" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">@pimpsweettooth on Instagram</a>.</p>
+          <p><strong>Pimp Juice</strong> and <strong>Sweet Sauce</strong>, two highly anticipated projects, are on the horizon. Sweet Tooth is also featured on <strong>Taught To Be A Pimp</strong> from Clay James&rsquo;s Kool Water EP, and on <strong>Front 2 Back</strong> with Southern Playas, over 8 million streams.</p>
+          <p>For the latest music, search <a class="listen-link" href="https://open.spotify.com/search/A%20Pimp%20Named%20Sweet%20Tooth" target="_blank" rel="noopener">A Pimp Named Sweet Tooth on Spotify</a> and follow <a class="listen-link" href="https://www.instagram.com/pimpsweettooth" target="_blank" rel="noopener">@pimpsweettooth on Instagram</a>.</p>
         </div>
       </div>
     </div>
   </section>
-""" + booking_form("A Pimp Named Sweettooth", "Playas Club Booking Inquiry: A Pimp Named Sweettooth")
+""" + booking_cta("A Pimp Named Sweet Tooth", "a-pimp-named-sweet-tooth-booking", "@pimpsweettooth", "https://www.instagram.com/pimpsweettooth")
 
 QUISHA_BODY = """
   <section class="hero">
@@ -554,12 +554,13 @@ QUISHA_BODY = """
         <p class="tag-line">The Hookah Queen Who Turns Life Into Anthems</p>
         <p class="soon">Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project, Metamorphosis, is on the way.</p>
         <div class="btnrow">
-          <a class="btn btn-red" href="#booking">Book Quisha</a>
+          <a class="btn btn-red" href="quisha-booking">Book Quisha</a>
           <a class="btn btn-ghost" href="https://open.spotify.com/search/Quisha" target="_blank" rel="noopener">Search On Spotify</a>
         </div>
       </div>
       <div class="hero-photo">
-        <img src="img/playas-club-quisha-full.jpg" alt="Quisha in profile in a white lace outfit with a gold headdress and a flowing veil" />
+        <img class="hero-bg" src="img/playas-club-quisha-full.jpg" alt="" aria-hidden="true" />
+        <img class="hero-fg" src="img/playas-club-quisha-full.jpg" alt="Quisha in profile in a white lace outfit with a gold headdress and a flowing veil" />
       </div>
     </div>
   </section>
@@ -611,21 +612,7 @@ QUISHA_BODY = """
     </div>
   </section>
 
-  <section class="section" id="magazine">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">RockLan One Magazine</p>
-        <h2>The Full <span style="color:var(--red)">Editorial</span></h2>
-        <p class="lede">Quisha: The Hookah Queen Who Turns Life Into Anthems. Photography by Azu Studios.</p>
-      </div>
-      <div class="magpages">
-        <img src="img/playas-club-quisha-magazine-page-1.jpg" alt="Quisha magazine editorial, page 1: The Hookah Queen Who Turns Life Into Anthems, From Jacksonville Roots to Atlanta Soul, Raised by Music, Performance as an Experience" loading="lazy">
-        <img src="img/playas-club-quisha-magazine-page-2.jpg" alt="Quisha magazine editorial, page 2: The Music, Lessons in Sound and Survival, and Metamorphosis, Becoming the Butterfly" loading="lazy">
-        <img src="img/playas-club-quisha-magazine-page-3.jpg" alt="Quisha magazine editorial, page 3: Atlanta in Her DNA, Her Why, Music as a Calling, The Rise of the Dream Catchers, and The Road Ahead" loading="lazy">
-      </div>
-    </div>
-  </section>
-""" + booking_form("Quisha", "Playas Club Booking Inquiry: Quisha")
+""" + booking_cta("Quisha", "quisha-booking", "@atlhookahqueen", "https://www.instagram.com/atlhookahqueen")
 
 STORE_BODY = """
   <section class="section">
@@ -633,50 +620,131 @@ STORE_BODY = """
       <div class="section-head">
         <p class="kicker">Playas Club Music Group</p>
         <h2>The <span style="color:var(--red)">Store</span></h2>
-        <p class="lede">Playas Club merch and YO! NUPE merch. Wear the movement.</p>
+        <p class="lede">Three collections from the Playas Club MG family: NUPEOLOGY, PLAYAS CLUB, and QUISHA. The store is a showcase for now, with no ordering yet.</p>
       </div>
       <div class="store-grid">
         <div class="store-card">
-          <span class="soon-badge">Coming Soon</span>
-          <h3>Playas Club Merch</h3>
-          <p class="tagline">Playas Only Co.</p>
-          <p>The streetwear line from Clay James and A Pimp Named Sweettooth. Bold, grown, and unapologetic, the same energy as the music. The first drops are being prepared now.</p>
-          <p>For early access, wholesale, or collaboration, email <a class="listen-link" href="mailto:Info@RockLanOne.com?subject=Playas%20Club%20Merch%20Inquiry">Info@RockLanOne.com</a>.</p>
+          <img src="img/playas-club-nupeology-bomber-red.jpg" alt="YO! NUPE Satin Bomber Jacket in red, front and back" />
+          <h3>NUPEOLOGY Collection</h3>
+          <p class="tagline">YO! NUPE</p>
+          <p>Clay James's Kappa Alpha Psi inspired line: the YO! NUPE satin bomber jackets in red and black, the Nupe-Lanta trucker hat, hoodies, crewnecks, tees, and the Nupelanta baseball shirt.</p>
+          <a class="listen-link" href="nupeology-collection">View The Collection</a>
         </div>
         <div class="store-card">
-          <span class="soon-badge">Coming Soon</span>
-          <h3>YO! NUPE Merch</h3>
-          <p class="tagline">Nupeology</p>
-          <p>Clay James&rsquo;s Kappa Alpha Psi inspired line, built on brotherhood, discipline, and excellence. Achievement in every field of human endeavor, worn with pride.</p>
-          <p>For early access, wholesale, or collaboration, email <a class="listen-link" href="mailto:Info@RockLanOne.com?subject=YO!%20NUPE%20Merch%20Inquiry">Info@RockLanOne.com</a>.</p>
+          <img src="img/playas-club-playas-only-zip-jacket-red-tan.jpg" alt="Playas Only! zip jacket in red and tan" />
+          <h3>PLAYAS CLUB Collection</h3>
+          <p class="tagline">Playas Only! Clothing Co.</p>
+          <p>The streetwear line from Clay James and A Pimp Named Sweet Tooth: the red and tan zip jacket and the trucker hats in every colorway, worn by Sweet Tooth himself.</p>
+          <a class="listen-link" href="playas-club-collection">View The Collection</a>
         </div>
-      </div>
-      <p style="color:var(--muted);margin-top:34px;max-width:44rem">Products and prices post here as they lock in. For bookings, visit each artist&rsquo;s page and use their booking form.</p>
-      <div class="btnrow" style="margin-top:18px">
-        <a class="btn btn-red" href="clay-james">Clay James</a>
-        <a class="btn btn-ghost" href="a-pimp-named-sweettooth">Sweettooth</a>
-        <a class="btn btn-ghost" href="quisha">Quisha</a>
+        <div class="store-card">
+          <img src="img/playas-club-quisha-third-eye-hockey-pink.jpg" alt="Quisha Third Eye Hockey jersey in pink" />
+          <h3>QUISHA Collection</h3>
+          <p class="tagline">Qui Qui Yo Fav Tete</p>
+          <p>Quisha's own merch: the Third Eye Hockey jersey in pink and white, the Lemonytitts tank, Eye Win Again sweats, the Queens and Kings tees, and Third Eye slides.</p>
+          <a class="listen-link" href="quisha-collection">View The Collection</a>
+        </div>
       </div>
     </div>
   </section>
 """
 
+CLAY_BOOKING_BODY = booking_form("Clay James", "Playas Club Booking Inquiry: Clay James")
+SWEET_BOOKING_BODY = booking_form("A Pimp Named Sweet Tooth", "Playas Club Booking Inquiry: A Pimp Named Sweet Tooth")
+QUISHA_BOOKING_BODY = booking_form("Quisha", "Playas Club Booking Inquiry: Quisha")
+
+CONTACT_BODY = """
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">Contact</p>
+      <h2 style="font-size:clamp(2.6rem,6vw,4.2rem)">Get In <span style="color:var(--red)">Touch</span></h2>
+      <p style="color:var(--muted)">For bookings, features, press, and business inquiries, contact RockLan One. For artist bookings, you can also use each artist's booking page: <a class="listen-link" href="clay-james-booking">Clay James</a>, <a class="listen-link" href="a-pimp-named-sweet-tooth-booking">A Pimp Named Sweet Tooth</a>, <a class="listen-link" href="quisha-booking">Quisha</a>. Or email us directly at <a class="listen-link" href="mailto:Info@RockLanOne.com">Info@RockLanOne.com</a>.</p>
+      <div class="bk-form">
+        <div id="bk-error">Something went wrong sending your message. Please check your connection and try again.</div>
+        <form id="contact-form" novalidate>
+          <div class="bk-field"><label for="ct-name">Your Name <span class="req">*</span></label><input type="text" id="ct-name" name="Name" required></div>
+          <div class="bk-field"><label for="ct-email">Email Address <span class="req">*</span></label><input type="email" id="ct-email" name="Email Address" required></div>
+          <div class="bk-field"><label for="ct-phone">Phone Number</label><input type="tel" id="ct-phone" name="Phone Number"></div>
+          <div class="bk-field"><label for="ct-subject">Subject <span class="req">*</span></label><input type="text" id="ct-subject" name="Subject" required></div>
+          <div class="bk-field"><label for="ct-message">Message <span class="req">*</span></label><textarea id="ct-message" name="Message" required></textarea></div>
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
+          <button class="btn btn-red" type="submit" id="ct-submit">Send Message</button>
+        </form>
+        <div id="bk-thanks">
+          <h3>Thank You</h3>
+          <p>Your message has been received. RockLan One will follow up with the next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  var btn = document.getElementById('ct-submit');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var data = {};
+  new FormData(form).forEach(function (v, k) { data[k] = v; });
+  data._subject = 'Playas Club Contact: ' + (data['Subject'] || 'New Message');
+  data._template = 'table';
+  function sendForm() {
+    var fd = new FormData();
+    Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+    return fetch('https://rocklan-forms.rocklanone.workers.dev/', {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('send failed'); }
+      return r.json();
+    }).then(function (j) {
+      if (String(j.success) !== 'true') { throw new Error('send failed'); }
+    }).catch(function () {
+      throw new Error('send failed');
+    });
+  }
+  sendForm().then(function () {
+    form.style.display = 'none';
+    document.getElementById('bk-thanks').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }).catch(function () {
+    document.getElementById('bk-error').style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Send Message';
+  });
+});
+</script>
+"""
+
 pages = [
- ("index.html", "Playas Club Music Group | Clay James, A Pimp Named Sweettooth, Quisha",
-  "Playas Club Music Group, the official home of Clay James, A Pimp Named Sweettooth, and Quisha. Music, bios, booking, and merch from the RockLan One platform.",
+ ("index.html", "Playas Club Music Group | Clay James, A Pimp Named Sweet Tooth, Quisha",
+  "Playas Club Music Group, the official home of Clay James, A Pimp Named Sweet Tooth, and Quisha. Music, bios, booking, and merch from the RockLan One platform.",
   "index.html", "playas-club-og-image.jpg", INDEX_BODY),
  ("clay-james.html", "Clay James | The Southern Playa Blueprint | Playas Club Music Group",
   "Clay James, co-founder of Playas Club Music Group. Savannah raised, Atlanta made. Kappa Alpha Psi. Nupeology, Chapter 1, and the Southern Playas duo. Book Clay James.",
   "clay-james.html", "playas-club-clay-portrait.jpg", CLAY_BODY),
- ("a-pimp-named-sweettooth.html", "A Pimp Named Sweettooth | Playas Club Music Group",
-  "A Pimp Named Sweettooth, co-founder of Playas Club Music Group. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce coming. Book Sweettooth.",
-  "a-pimp-named-sweettooth.html", "playas-club-sweet-tooth.jpg", SWEET_BODY),
+ ("a-pimp-named-sweet-tooth.html", "A Pimp Named Sweet Tooth | Playas Club Music Group",
+  "A Pimp Named Sweet Tooth, co-founder of Playas Club Music Group. First deal at 14, toured with Snoop Dogg. Pimp Juice and Sweet Sauce coming. Book Sweet Tooth.",
+  "a-pimp-named-sweet-tooth.html", "playas-club-sweet-tooth.jpg", SWEET_BODY),
  ("quisha.html", "Quisha | The Hookah Queen | Playas Club Music Group",
   "Quisha, the Hookah Queen who turns life into anthems. Atlanta raised her. Arnold Palmer, Heroic, and Mosh Pit. Her upcoming project Metamorphosis. Book Quisha.",
   "quisha.html", "playas-club-quisha-portrait.jpg", QUISHA_BODY),
- ("store.html", "Store | Playas Club Merch and YO! NUPE Merch | Playas Club Music Group",
-  "The Playas Club Music Group store. Playas Club merch from Playas Only Co. and YO! NUPE merch. First drops coming soon.",
+ ("clay-james-booking.html", "Book Clay James | Playas Club Music Group",
+  "Book Clay James for performances, features, interviews, and appearances. Booking and management through RockLan One.",
+  "clay-james-booking.html", "playas-club-clay-portrait.jpg", CLAY_BOOKING_BODY),
+ ("a-pimp-named-sweet-tooth-booking.html", "Book A Pimp Named Sweet Tooth | Playas Club Music Group",
+  "Book A Pimp Named Sweet Tooth for performances, features, interviews, and appearances. Booking and management through RockLan One.",
+  "a-pimp-named-sweet-tooth-booking.html", "playas-club-sweet-tooth.jpg", SWEET_BOOKING_BODY),
+ ("quisha-booking.html", "Book Quisha | Playas Club Music Group",
+  "Book Quisha for performances, features, interviews, and appearances. Booking and management through RockLan One.",
+  "quisha-booking.html", "playas-club-quisha-portrait.jpg", QUISHA_BOOKING_BODY),
+ ("store.html", "Store | NUPEOLOGY, PLAYAS CLUB and QUISHA Collections | Playas Club Music Group",
+  "The Playas Club Music Group store: the NUPEOLOGY Collection, the PLAYAS CLUB Collection from Playas Only! Clothing Co., and the QUISHA Collection. A showcase store, with no ordering yet.",
   "store.html", "playas-club-og-image.jpg", STORE_BODY),
+ ("contact.html", "Contact | Playas Club Music Group",
+  "Contact Playas Club Music Group. Bookings, features, press, and business inquiries through RockLan One Marketing Agency.",
+  "contact.html", "playas-club-og-image.jpg", CONTACT_BODY),
 ]
 
 def main():
@@ -685,10 +753,11 @@ def main():
         io.open(os.path.join(OUT, fname), "w", encoding="utf-8").write(html)
         print(fname, len(html), "bytes")
     urls = [BASE + "/" if s in ("", "index.html") else BASE + "/" + s.replace(".html", "") for _, _, _, s, _, _ in pages]
+    urls += [BASE + "/nupeology-collection", BASE + "/playas-club-collection", BASE + "/quisha-collection"]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
+        sm.append(f"  <url><loc>{u}</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>")
     sm.append("</urlset>")
     io.open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm))
     io.open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
